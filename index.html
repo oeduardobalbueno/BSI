@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BSI - Balbueno Soluções Integradas | Web Apps sob Medida com IA</title>
-    <meta name="description" content="Automatize sua clínica médica, gestão financeira e processos de qualidade com Web Apps inteligentes e personalizados da BSI. Obtenha eficiência operacional e ROI garantido.">
+    <meta name="description" content="Automatize seu negócio, elimine tarefas manuais e economize tempo com Web Apps personalizados integrados à Inteligência Artificial da BSI.">
     
-    <!-- Google Fonts - Inter -->
+    <!-- Google Fonts - Outfit (Headers) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,19 +24,18 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            dark: '#0B0F19',
-                            deep: '#070A13',
-                            card: '#131A2C',
-                            accent: '#3B82F6',
-                            cyan: '#06B6D4',
-                            emerald: '#10B981',
+                            dark: '#030712',
+                            card: '#0b0f19',
+                            cardLight: '#111827',
+                            border: '#1f2937',
+                            accent: '#3b82f6',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
                         }
-                    },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
                     }
                 }
             }
@@ -46,16 +45,16 @@
     <!-- Custom CSS for grid animations, custom scrollbar and gradients -->
     <style>
         body {
-            background-color: #070A13;
-            color: #E2E8F0;
+            background-color: #030712;
+            color: #f3f4f6;
         }
 
         /* Glowing background grid */
         .bg-grid-pattern {
-            background-size: 40px 40px;
+            background-size: 50px 50px;
             background-image: 
-                linear-gradient(to right, rgba(30, 41, 59, 0.2) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 41, 59, 0.2) 1px, transparent 1px);
+                linear-gradient(to right, rgba(31, 41, 55, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 41, 55, 0.2) 1px, transparent 1px);
         }
 
         /* Radial glow effects */
@@ -66,38 +65,43 @@
             background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
         }
         .glow-orb-emerald {
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
         }
 
-        /* Hide default scrollbar but style it modernly */
+        /* Custom scrollbar styling */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #070A13;
+            background: #030712;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1E293B;
+            background: #1f2937;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3B82F6;
+            background: #3b82f6;
         }
 
-        /* Smooth tab animations */
-        .tab-content {
-            transition: all 0.3s ease-in-out;
+        /* Glassmorphism styling */
+        .glass-card {
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
     </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
-    <!-- Top decorative light beam -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] glow-orb-primary -z-10 pointer-events-none"></div>
-    <div class="absolute top-20 left-1/4 w-[500px] h-[500px] glow-orb-cyan -z-10 pointer-events-none"></div>
+    <!-- Top decorative light beams -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] glow-orb-primary -z-10 pointer-events-none"></div>
+    <div class="absolute top-40 left-1/4 w-[600px] h-[600px] glow-orb-cyan -z-10 pointer-events-none"></div>
+    <div class="absolute top-96 right-1/4 w-[500px] h-[500px] glow-orb-emerald -z-10 pointer-events-none"></div>
 
-    <!-- 1. Header/Navbar -->
-    <header class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-brand-deep/80 backdrop-blur-md transition-all duration-300">
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 w-full border-b border-gray-800/80 bg-brand-dark/80 backdrop-blur-md transition-all duration-300">
         <div class="container mx-auto px-6 py-4 flex items-center justify-between">
             <!-- Logo -->
             <a href="#" class="flex items-center space-x-2.5 group">
@@ -105,40 +109,40 @@
                     <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
                 </div>
                 <div class="flex flex-col">
-                    <span class="text-xl font-extrabold tracking-tight text-white leading-none">BSI</span>
-                    <span class="text-[9px] text-slate-400 tracking-wider font-semibold uppercase mt-0.5">Balbueno Soluções</span>
+                    <span class="text-xl font-extrabold tracking-tight text-white leading-none font-display">BSI</span>
+                    <span class="text-[9px] text-gray-400 tracking-wider font-semibold uppercase mt-0.5">Balbueno Soluções</span>
                 </div>
             </a>
 
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center space-x-8">
-                <a href="#solucoes" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Soluções</a>
-                <a href="#prototipo" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Protótipo</a>
-                <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Diferenciais</a>
-                <a href="#contato" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contato</a>
+                <a href="#solucoes" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Soluções</a>
+                <a href="#prototipo" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Protótipo Interativo</a>
+                <a href="#diferenciais" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Diferenciais</a>
+                <a href="#contato" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Contato</a>
             </nav>
 
             <!-- Desktop CTA -->
             <div class="hidden md:flex items-center">
-                <a href="#contato" class="relative group overflow-hidden px-5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-white transition-all hover:border-brand-accent/50">
+                <a href="#contato" class="relative group overflow-hidden px-5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm font-semibold text-white transition-all hover:border-brand-accent/50">
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-accent/10 to-brand-cyan/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
                     Falar com um Especialista
                 </a>
             </div>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
 
         <!-- Mobile Nav Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-deep/95 border-b border-slate-800/80 backdrop-blur-lg px-6 py-6 transition-all duration-300">
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 border-b border-gray-800/80 backdrop-blur-lg px-6 py-6 transition-all duration-300">
             <nav class="flex flex-col space-y-4 mb-6">
-                <a href="#solucoes" class="mobile-nav-link text-base font-medium text-slate-300 hover:text-white transition-colors">Soluções</a>
-                <a href="#prototipo" class="mobile-nav-link text-base font-medium text-slate-300 hover:text-white transition-colors">Protótipo</a>
-                <a href="#diferenciais" class="mobile-nav-link text-base font-medium text-slate-300 hover:text-white transition-colors">Diferenciais</a>
-                <a href="#contato" class="mobile-nav-link text-base font-medium text-slate-300 hover:text-white transition-colors">Contato</a>
+                <a href="#solucoes" class="mobile-nav-link text-base font-medium text-gray-300 hover:text-white transition-colors">Soluções</a>
+                <a href="#prototipo" class="mobile-nav-link text-base font-medium text-gray-300 hover:text-white transition-colors">Protótipo Interativo</a>
+                <a href="#diferenciais" class="mobile-nav-link text-base font-medium text-gray-300 hover:text-white transition-colors">Diferenciais</a>
+                <a href="#contato" class="mobile-nav-link text-base font-medium text-gray-300 hover:text-white transition-colors">Contato</a>
             </nav>
             <a href="#contato" class="mobile-nav-link block w-full text-center py-3 px-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-cyan text-sm font-bold text-white shadow-lg shadow-brand-accent/20">
                 Falar com um Especialista
@@ -146,8 +150,8 @@
         </div>
     </header>
 
-    <!-- 2. Hero Section -->
-    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 bg-grid-pattern overflow-hidden">
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-20 md:pt-24 md:pb-32 bg-grid-pattern overflow-hidden">
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
                 <!-- AI Badge -->
@@ -156,449 +160,247 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
                     </span>
-                    <span class="text-xs font-semibold text-brand-cyan uppercase tracking-wider">Web Apps Sob Medida + IA</span>
+                    <span class="text-xs font-semibold text-brand-cyan uppercase tracking-wider font-display">Tecnologia Camaleão + Inteligência Artificial</span>
                 </div>
 
                 <!-- Headline -->
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-                    Automatize sua Operação e Conecte sua Clínica com <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-accent via-brand-cyan to-brand-emerald">Inteligência Artificial</span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 font-display">
+                    Não compre software pronto.<br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-accent via-brand-cyan to-brand-emerald">
+                        Compre TEMPO para seu negócio.
+                    </span>
                 </h1>
 
                 <!-- Subheadline -->
-                <p class="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-3xl mx-auto mb-10">
-                    Na <span class="text-white font-semibold">BSI</span>, criamos sistemas web sob medida integrados a modelos inteligentes. Diga adeus a planilhas caóticas e softwares prontos que engessam o seu negócio.
+                <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-3xl mx-auto mb-10">
+                    A BSI desenvolve Web Apps inteligentes sob medida para a sua operação. Alimente a IA com os seus manuais, tabelas ou leis e tenha assistentes autônomos que gerenciam estoque, confirmam compromissos e geram relatórios.
                 </p>
 
                 <!-- CTAs -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                     <a href="#prototipo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-cyan text-base font-bold text-white hover:opacity-90 shadow-xl shadow-brand-accent/25 hover:shadow-brand-accent/35 transition-all text-center flex items-center justify-center gap-2 group">
-                        Ver Demonstração
-                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        Experimentar Simulador
+                        <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
                     </a>
-                    <a href="#contato" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-slate-800 text-base font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all text-center">
-                        Agendar Reunião
+                    <a href="#contato" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gray-900 border border-gray-800 text-base font-semibold text-gray-300 hover:text-white hover:border-gray-700 transition-all text-center">
+                        Sessão de Escopo Grátis
                     </a>
                 </div>
             </div>
 
             <!-- Stats/Metrics Bar -->
-            <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 border border-slate-800/80 bg-brand-card/30 backdrop-blur-sm rounded-2xl p-6 md:p-8">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 border border-gray-800 bg-brand-card/40 backdrop-blur-sm rounded-2xl p-6 md:p-8">
                 <div class="flex items-center space-x-4 p-2">
                     <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent">
                         <i data-lucide="trending-up" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-white">+40%</div>
-                        <div class="text-xs text-slate-400">Eficiência Operacional Média</div>
+                        <div class="text-2xl font-bold text-white font-display">+40%</div>
+                        <div class="text-xs text-gray-400">Aumento em Eficiência Operacional</div>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4 p-2 border-t sm:border-t-0 sm:border-x border-slate-800/80">
+                <div class="flex items-center space-x-4 p-2 border-t sm:border-t-0 sm:border-x border-gray-800/80">
                     <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan">
-                        <i data-lucide="clock" class="w-6 h-6"></i>
+                        <i data-lucide="hourglass" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-white">15 Dias</div>
-                        <div class="text-xs text-slate-400">Tempo Médio de Setup Inicial</div>
+                        <div class="text-2xl font-bold text-white font-display">18h / sem</div>
+                        <div class="text-xs text-gray-400">Tempo de Trabalho Manual Poupado</div>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4 p-2 border-t sm:border-t-0 border-slate-800/80">
+                <div class="flex items-center space-x-4 p-2 border-t sm:border-t-0 border-gray-800/80">
                     <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-emerald/10 border border-brand-emerald/20 flex items-center justify-center text-brand-emerald">
                         <i data-lucide="shield-check" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-white">99.9%</div>
-                        <div class="text-xs text-slate-400">Uptime Garantido em Contrato</div>
+                        <div class="text-2xl font-bold text-white font-display">100%</div>
+                        <div class="text-xs text-gray-400">Segurança de Dados Local & Nuvem</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. Grid de Soluções (Os 3 Pilares) -->
-    <section id="solucoes" class="py-20 md:py-32 relative">
-        <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] glow-orb-emerald -z-10 pointer-events-none"></div>
-        <div class="container mx-auto px-6">
-            
-            <div class="max-w-3xl mx-auto text-center mb-16 md:mb-24">
-                <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3">Nossas Soluções</h2>
-                <p class="text-3xl md:text-4xl font-bold text-white">Três Pilares de Automação Estratégica</p>
-                <p class="text-slate-400 mt-4 font-light">Desenhamos a solução ideal para resolver os gargalos de maior impacto na sua empresa.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <!-- Card 1: Clínicas Médicas -->
-                <div class="group relative rounded-2xl border border-slate-800 bg-brand-card/40 p-8 hover:border-brand-cyan/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl group-hover:bg-brand-cyan/10 transition-colors pointer-events-none"></div>
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
-                            <i data-lucide="activity" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Gestão de Clínicas Médicas</h3>
-                        <p class="text-slate-400 text-sm font-light leading-relaxed mb-6">
-                            Simplifique fluxos de trabalho e elimine falhas operacionais com recursos focados em escala de atendimento e conformidade de estoques.
-                        </p>
-                        <ul class="space-y-3 mb-8">
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2 flex-shrink-0"></i>
-                                Agendamentos e confirmações inteligentes via WhatsApp.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2 flex-shrink-0"></i>
-                                Triagem automatizada integrada com pré-prontuários.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2 flex-shrink-0"></i>
-                                Rastreamento inteligente de lotes e vencimento de vacinas/medicamentos.
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="#prototipo" onclick="switchActiveTab('clinicas')" class="inline-flex items-center text-xs font-semibold text-brand-cyan hover:underline gap-1 group/link">
-                        Ver demonstração clínica
-                        <i data-lucide="chevron-right" class="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform"></i>
-                    </a>
-                </div>
-
-                <!-- Card 2: Gestão Financeira -->
-                <div class="group relative rounded-2xl border border-slate-800 bg-brand-card/40 p-8 hover:border-brand-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/5 rounded-full blur-2xl group-hover:bg-brand-accent/10 transition-colors pointer-events-none"></div>
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
-                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Gerenciamento Financeiro</h3>
-                        <p class="text-slate-400 text-sm font-light leading-relaxed mb-6">
-                            Tenha clareza sobre suas margens de lucro com processos de auditoria financeira, conciliação em tempo real e projeções preditivas.
-                        </p>
-                        <ul class="space-y-3 mb-8">
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-accent mr-2 flex-shrink-0"></i>
-                                Conciliação bancária 100% automática integrada a ERPs.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-accent mr-2 flex-shrink-0"></i>
-                                Geração e emissão autônoma de notas fiscais.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-accent mr-2 flex-shrink-0"></i>
-                                Relatórios de fluxo de caixa e alertas preditivos baseados em IA.
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="#prototipo" onclick="switchActiveTab('financeiro')" class="inline-flex items-center text-xs font-semibold text-brand-accent hover:underline gap-1 group/link">
-                        Ver demonstração financeira
-                        <i data-lucide="chevron-right" class="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform"></i>
-                    </a>
-                </div>
-
-                <!-- Card 3: Gestão de Qualidade -->
-                <div class="group relative rounded-2xl border border-slate-800 bg-brand-card/40 p-8 hover:border-brand-emerald/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-emerald/5 rounded-full blur-2xl group-hover:bg-brand-emerald/10 transition-colors pointer-events-none"></div>
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald mb-6 group-hover:scale-110 transition-transform">
-                            <i data-lucide="shield-check" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Sistemas de Gestão da Qualidade</h3>
-                        <p class="text-slate-400 text-sm font-light leading-relaxed mb-6">
-                            Garanta a conformidade da sua empresa com normas regulatórias (ISO, Anvisa, etc.) através de logs e auditorias contínuas.
-                        </p>
-                        <ul class="space-y-3 mb-8">
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-emerald mr-2 flex-shrink-0"></i>
-                                Auditoria automatizada de conformidade de dados e processos.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-emerald mr-2 flex-shrink-0"></i>
-                                Rastreamento digital completo e assinaturas eletrônicas.
-                            </li>
-                            <li class="flex items-start text-xs text-slate-300">
-                                <i data-lucide="check" class="w-4 h-4 text-brand-emerald mr-2 flex-shrink-0"></i>
-                                Alertas automáticos para desvios operacionais ou prazos ISO.
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="#prototipo" onclick="switchActiveTab('qualidade')" class="inline-flex items-center text-xs font-semibold text-brand-emerald hover:underline gap-1 group/link">
-                        Ver demonstração de qualidade
-                        <i data-lucide="chevron-right" class="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Seção de Destaque: O Protótipo Interativo (Estilo MASI_vacinas) -->
-    <section id="prototipo" class="py-20 md:py-32 bg-slate-950/40 relative">
+    <!-- Interactive Prototype Section (The Core Simulator) -->
+    <section id="prototipo" class="py-20 md:py-32 bg-gray-950/60 border-y border-gray-900 relative">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] glow-orb-primary -z-10 pointer-events-none"></div>
         <div class="container mx-auto px-6">
             
             <div class="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-                <h2 class="text-xs font-semibold text-brand-cyan uppercase tracking-widest mb-3">Demonstração Interativa</h2>
-                <p class="text-3xl md:text-4xl font-bold text-white">Sinta a Experiência da Operação Inteligente</p>
-                <p class="text-slate-400 mt-4 font-light max-w-2xl mx-auto">Nossos Web Apps rodam em tempo real com integrações fluidas. Navegue pelas abas abaixo e veja os logs alimentados por inteligência artificial.</p>
+                <h2 class="text-xs font-semibold text-brand-cyan uppercase tracking-widest mb-3 font-display">Simulação Operacional</h2>
+                <p class="text-3xl md:text-4xl font-bold text-white font-display">Painel Coringa: Escolha um Segmento</p>
+                <p class="text-gray-400 mt-4 font-light max-w-2xl mx-auto">Nossos Web Apps se adaptam a qualquer fluxo de trabalho. Clique nas indústrias abaixo para carregar instantaneamente o "Cérebro IA", os estoques e os fluxos de mensagens de cada nicho.</p>
             </div>
 
             <!-- Interactivity Container (Dashboard Mockup) -->
-            <div class="max-w-5xl mx-auto border border-slate-800 bg-brand-card/25 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl shadow-black/60">
-                <!-- Browser Tab Bar Mockup -->
-                <div class="bg-slate-900 px-4 py-3 flex items-center justify-between border-b border-slate-800/80">
+            <div class="max-w-6xl mx-auto border border-gray-800 bg-brand-card/30 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl shadow-black/80">
+                <!-- Browser Header / Tab Bar -->
+                <div class="bg-gray-950 px-4 py-3 flex items-center justify-between border-b border-gray-900">
                     <div class="flex items-center space-x-2">
-                        <div class="w-3 w-3 h-3 rounded-full bg-red-500/80"></div>
-                        <div class="w-3 w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                        <div class="w-3 w-3 h-3 rounded-full bg-green-500/80"></div>
-                        <div class="ml-4 h-5 px-3 bg-brand-dark/80 text-[10px] text-slate-400 rounded-md border border-slate-850 flex items-center space-x-1.5">
-                            <i data-lucide="globe" class="w-3 h-3"></i>
-                            <span>app.balbueno.com/dashboard</span>
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                        <div class="ml-4 h-6 px-3 bg-gray-900 text-[10px] text-gray-400 rounded-md border border-gray-800 flex items-center space-x-2">
+                            <i data-lucide="lock" class="w-3 h-3 text-brand-cyan"></i>
+                            <span class="font-mono">app.balbueno.com/hub</span>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-2">
-                        <div class="h-1.5 w-1.5 rounded-full bg-brand-emerald animate-pulse"></div>
-                        <span class="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Simulação Online</span>
+                    <div class="flex items-center space-x-3">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-emerald opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-emerald"></span>
+                        </span>
+                        <span class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider font-mono">Agentes IA Ativos</span>
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row min-h-[500px]">
-                    <!-- Sidebar Mockup -->
-                    <aside class="w-full md:w-60 bg-brand-dark/50 border-r border-slate-800/80 p-5 flex flex-col justify-between">
+                <!-- Dashboard Layout -->
+                <div class="flex flex-col lg:flex-row min-h-[600px]">
+                    <!-- Sidebar: Industry Selectors -->
+                    <aside class="w-full lg:w-64 bg-gray-950/60 border-b lg:border-b-0 lg:border-r border-gray-900 p-5 flex flex-col justify-between">
                         <div class="space-y-6">
                             <div class="flex items-center space-x-3 px-2">
                                 <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-brand-accent to-brand-cyan flex items-center justify-center text-white">
                                     <i data-lucide="layout" class="w-4 h-4"></i>
                                 </div>
-                                <span class="text-sm font-bold text-white tracking-wide">MASI Panel v2.1</span>
+                                <span class="text-sm font-bold text-white tracking-wide font-display">BSI Core OS</span>
                             </div>
                             
-                            <nav class="space-y-1">
-                                <button onclick="switchActiveTab('clinicas')" id="side-tab-clinicas" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/40">
-                                    <i data-lucide="activity" class="w-4 h-4"></i>
-                                    <span>Clínicas (MASI_vacinas)</span>
+                            <!-- Industry Selector Buttons -->
+                            <div class="space-y-1">
+                                <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-wider px-2 mb-2">Alternar Operação</span>
+                                
+                                <button onclick="switchMode('clinicas')" id="side-btn-clinicas" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all">
+                                    <i data-lucide="activity" class="w-4 h-4 flex-shrink-0"></i>
+                                    <span class="truncate">Clínicas & Saúde</span>
                                 </button>
-                                <button onclick="switchActiveTab('financeiro')" id="side-tab-financeiro" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/40">
-                                    <i data-lucide="wallet" class="w-4 h-4"></i>
-                                    <span>Módulo Financeiro</span>
+                                
+                                <button onclick="switchMode('juridico')" id="side-btn-juridico" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all">
+                                    <i data-lucide="scale" class="w-4 h-4 flex-shrink-0"></i>
+                                    <span class="truncate">Serviços Jurídicos</span>
                                 </button>
-                                <button onclick="switchActiveTab('qualidade')" id="side-tab-qualidade" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/40">
-                                    <i data-lucide="award" class="w-4 h-4"></i>
-                                    <span>Controle de Qualidade</span>
+                                
+                                <button onclick="switchMode('pets')" id="side-btn-pets" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all">
+                                    <i data-lucide="dog" class="w-4 h-4 flex-shrink-0"></i>
+                                    <span class="truncate">Pet Shops & Drogarias</span>
                                 </button>
-                            </nav>
+                                
+                                <button onclick="switchMode('condominios')" id="side-btn-condominios" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all">
+                                    <i data-lucide="building-2" class="w-4 h-4 flex-shrink-0"></i>
+                                    <span class="truncate">Gestão Condominial</span>
+                                </button>
+                            </div>
                         </div>
                         
-                        <div class="mt-8 pt-4 border-t border-slate-800/60 flex items-center space-x-3">
-                            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 font-bold text-xs border border-slate-700">
-                                EB
+                        <!-- Client Branding / Identity -->
+                        <div class="mt-8 pt-4 border-t border-gray-900 flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan font-bold text-xs">
+                                IA
                             </div>
                             <div class="flex flex-col">
-                                <span class="text-xs font-bold text-slate-200">Demonstração</span>
-                                <span class="text-[9px] text-slate-500">Acesso Convidado</span>
+                                <span class="text-xs font-bold text-gray-200">Demonstração</span>
+                                <span class="text-[9px] text-gray-500 font-mono">Modo Interativo</span>
                             </div>
                         </div>
                     </aside>
 
-                    <!-- Dashboard Workspace -->
-                    <main class="flex-1 p-6 md:p-8 bg-brand-dark/20 relative">
+                    <!-- Main Workspace -->
+                    <main class="flex-1 p-6 lg:p-8 bg-brand-dark/40 flex flex-col justify-between">
                         <!-- Dashboard Header -->
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800/60 pb-5 mb-6 gap-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-gray-900 pb-5 mb-6 gap-4">
                             <div>
-                                <h3 id="panel-title" class="text-lg font-bold text-white">Clínica & Gestão de Vacinas</h3>
-                                <p id="panel-subtitle" class="text-xs text-slate-400">Status em tempo real integrado ao estoque e WhatsApp</p>
+                                <h3 id="workspace-title" class="text-lg font-bold text-white font-display">Clínicas & Saúde</h3>
+                                <p id="workspace-desc" class="text-xs text-gray-400 font-light">Prontuário inteligente, agendamentos via WhatsApp e controle de vacinas.</p>
                             </div>
+                            <!-- Global Automated Action Counter -->
                             <div class="flex items-center space-x-3">
-                                <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 flex items-center space-x-2">
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-emerald opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-emerald"></span>
-                                    </span>
-                                    <span class="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">IA Conectada</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB CONTENT: CLINICAS -->
-                        <div id="tab-content-clinicas" class="tab-content space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Stock Status -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5">
-                                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
-                                        <span>Status do Estoque de Vacinas</span>
-                                        <span class="text-[10px] text-slate-500 normal-case font-normal">Estoque Crítico</span>
-                                    </h4>
-                                    
-                                    <div class="space-y-4">
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-slate-300 font-medium">Vacina BCG (Tuberculose)</span>
-                                                <span class="text-slate-400 font-bold" id="stock-bcg">150 doses</span>
-                                            </div>
-                                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                                <div class="bg-brand-emerald h-full rounded-full transition-all duration-500" style="width: 75%"></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-slate-300 font-medium">Vacina Influenza (Gripe)</span>
-                                                <span class="text-yellow-400 font-bold" id="stock-influenza">14 doses</span>
-                                            </div>
-                                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                                <div class="bg-yellow-400 h-full rounded-full transition-all duration-500" id="bar-influenza" style="width: 14%"></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-slate-300 font-medium">Vacina Hepatite B</span>
-                                                <span class="text-slate-400 font-bold" id="stock-hepatite">45 doses</span>
-                                            </div>
-                                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                                <div class="bg-brand-emerald h-full rounded-full transition-all duration-500" style="width: 45%"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- AI Alerts -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 flex flex-col justify-between">
+                                <div class="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 flex items-center space-x-3">
+                                    <i data-lucide="bot" class="w-4 h-4 text-brand-emerald"></i>
                                     <div>
-                                        <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
-                                            <span>Alertas Próximos Vencimentos (IA)</span>
-                                            <span class="px-2 py-0.5 rounded bg-red-950 text-red-400 border border-red-900 text-[9px] font-bold">Urgente</span>
-                                        </h4>
-                                        <div class="space-y-3">
-                                            <div class="flex items-start space-x-3 p-3 bg-red-950/20 border border-red-900/30 rounded-lg">
-                                                <i data-lucide="alert-triangle" class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5"></i>
-                                                <div>
-                                                    <h5 class="text-xs font-semibold text-white">Lote #IF-4091 (Influenza)</h5>
-                                                    <p class="text-[10px] text-slate-400 mt-0.5">Vence em <span id="days-to-expire" class="text-red-400 font-bold">10 dias</span>. Contém 12 doses restantes.</p>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-start space-x-3 p-3 bg-slate-800/30 border border-slate-850 rounded-lg">
-                                                <i data-lucide="info" class="w-5 h-5 text-brand-cyan flex-shrink-0 mt-0.5"></i>
-                                                <div>
-                                                    <h5 class="text-xs font-semibold text-white">Automação de Contatos Ativa</h5>
-                                                    <p class="text-[10px] text-slate-400 mt-0.5">IA iniciou agendamentos prioritários para 12 pacientes elegíveis.</p>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <div class="text-[8px] text-gray-500 uppercase tracking-widest font-mono">Ações Autônomas</div>
+                                        <div class="text-xs font-bold text-white font-mono" id="global-actions-counter">1,402</div>
                                     </div>
-                                </div>
-                            </div>
-
-                            <!-- WhatsApp Automation Logs -->
-                            <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5">
-                                <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
-                                    <span>Integração WhatsApp IA (Agendamentos Automatizados)</span>
-                                    <span class="text-[10px] text-brand-emerald font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-ping"></span>
-                                        Monitorando contatos...
-                                    </span>
-                                </h4>
-                                <!-- Chat Log Container -->
-                                <div id="whatsapp-logs" class="h-44 overflow-y-auto space-y-3 pr-2 scrollbar text-xs font-mono bg-slate-950/80 border border-slate-900 rounded-lg p-4">
-                                    <div class="text-slate-500">[19:02:11] 🤖 IA: Olá Mariana, notamos que o reforço da sua vacina Influenza está agendado para esta semana. Confirmamos para amanhã às 14:00h?</div>
-                                    <div class="text-brand-cyan">[19:02:45] 👤 Mariana S.: Sim, confirmado! Muito obrigada pelo aviso.</div>
-                                    <div class="text-brand-emerald">[19:02:46] ✅ IA: Perfeito! Agendamento consolidado no MASI Panel. Notificação de confirmação enviada.</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- TAB CONTENT: FINANCEIRO (Hidden by default) -->
-                        <div id="tab-content-financeiro" class="tab-content space-y-6 hidden">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <!-- Reconciliations count -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 text-center">
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Conciliadas Hoje</div>
-                                    <div class="text-4xl font-extrabold text-brand-emerald" id="reconciled-count">47</div>
-                                    <p class="text-[10px] text-slate-500 mt-2">Notas fiscais / PIX processados via IA</p>
+                        <!-- Dashboard Grid Layout -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- MODULE 1: Cérebro IA (Knowledge Base & Training) -->
+                            <div class="bg-gray-900/50 border border-gray-800/80 rounded-xl p-5 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center gap-2 font-display">
+                                        <i data-lucide="brain" class="w-4 h-4 text-brand-cyan"></i>
+                                        Cérebro IA: Conhecimento
+                                    </h4>
+                                    <!-- Simulated Upload file Card -->
+                                    <div class="border border-dashed border-gray-800 bg-gray-950/50 rounded-lg p-4 flex items-center justify-between mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <i data-lucide="file-text" class="w-8 h-8 text-brand-cyan"></i>
+                                            <div>
+                                                <div class="text-xs font-semibold text-white" id="brain-filename">protocolos_pediatria_v3.pdf</div>
+                                                <div class="text-[9px] text-gray-500 font-mono" id="brain-filesize">Treinando com 142 páginas</div>
+                                            </div>
+                                        </div>
+                                        <span class="text-[9px] font-bold text-brand-emerald uppercase tracking-wider px-2 py-0.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded">Carregado</span>
+                                    </div>
                                 </div>
-                                <!-- Match rate -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 text-center">
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Taxa de Acerto IA</div>
-                                    <div class="text-4xl font-extrabold text-white">99.8%</div>
-                                    <p class="text-[10px] text-slate-500 mt-2">Margem de acerto em lançamentos</p>
-                                </div>
-                                <!-- Process time saved -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 text-center">
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tempo Economizado</div>
-                                    <div class="text-4xl font-extrabold text-brand-cyan">18h/semana</div>
-                                    <p class="text-[10px] text-slate-500 mt-2">Remoção de trabalho manual</p>
+
+                                <div>
+                                    <div class="flex justify-between text-[10px] text-gray-400 mb-1.5 font-mono">
+                                        <span>Status: Treinando com sua base...</span>
+                                        <span id="brain-progress-text">65%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-950 h-2 rounded-full overflow-hidden border border-gray-850">
+                                        <div id="brain-progress-bar" class="bg-gradient-to-r from-brand-accent to-brand-cyan h-full rounded-full transition-all duration-500" style="width: 65%"></div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Financial simulated graph / progress -->
-                            <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5">
-                                <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
-                                    <span>Fluxo de Conciliação Bancária Contínua</span>
-                                    <span class="text-[10px] text-slate-400">Banco de Dados Integrado</span>
+                            <!-- MODULE 2: Estoque Inteligente (Excel replacement) -->
+                            <div class="bg-gray-900/50 border border-gray-800/80 rounded-xl p-5">
+                                <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center justify-between font-display">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="package" class="w-4 h-4 text-brand-accent"></i>
+                                        Estoque Inteligente Touchless
+                                    </span>
+                                    <span class="text-[9px] text-red-400 font-bold border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">Alerta IA Ativo</span>
                                 </h4>
                                 
-                                <div class="space-y-4">
-                                    <div>
-                                        <div class="flex justify-between text-xs mb-1">
-                                            <span class="text-slate-400">Notas Conciliadas Automaticamente</span>
-                                            <span class="text-brand-emerald font-semibold" id="reconciliation-percentage">89%</span>
-                                        </div>
-                                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
-                                            <div class="bg-gradient-to-r from-brand-accent to-brand-emerald h-full rounded-full transition-all duration-700" id="reconciliation-bar" style="width: 89%"></div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="pt-2">
-                                        <div class="text-xs font-mono space-y-2 bg-slate-950/80 border border-slate-900 rounded-lg p-4 h-36 overflow-y-auto" id="financial-logs">
-                                            <div class="text-slate-500">[19:04:12] 🟢 PIX Recebido: R$ 380,00 - Conciliado c/ Prontuário ID #3094.</div>
-                                            <div class="text-slate-500">[19:05:00] 🟢 NFS-e Emitida: Nota Fiscal #4810 gerada e enviada para Prefeitura.</div>
-                                            <div class="text-slate-500">[19:08:44] 🟢 TED Enviada: R$ 1.500,00 (Fornecedor Vacinas) - Confirmada no extrato bancário.</div>
-                                        </div>
-                                    </div>
+                                <div class="space-y-3.5" id="stock-list">
+                                    <!-- Dynamic Stock Items render here -->
                                 </div>
                             </div>
                         </div>
 
-                        <!-- TAB CONTENT: QUALIDADE (Hidden by default) -->
-                        <div id="tab-content-qualidade" class="tab-content space-y-6 hidden">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Circular compliance widget -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 flex flex-col items-center justify-center text-center">
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Score Geral de Compliance</div>
-                                    
-                                    <!-- Simple Circular progress -->
-                                    <div class="relative w-28 h-28 flex items-center justify-center">
-                                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                                            <circle cx="50" cy="50" r="40" stroke="#1E293B" stroke-width="8" fill="transparent" />
-                                            <circle cx="50" cy="50" r="40" stroke="#10B981" stroke-width="8" fill="transparent" 
-                                                stroke-dasharray="251.2" stroke-dashoffset="5" id="compliance-circle" />
-                                        </svg>
-                                        <div class="absolute text-xl font-extrabold text-white" id="compliance-score">98%</div>
-                                    </div>
-                                    <p class="text-[10px] text-slate-500 mt-4">Auditoria contínua de processos de ponta a ponta</p>
-                                </div>
-
-                                <!-- Compliance KPIs -->
-                                <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 flex flex-col justify-between">
-                                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4">Status de Auditoria Contínua</h4>
-                                    <div class="space-y-4">
-                                        <div class="flex items-center justify-between text-xs">
-                                            <span class="text-slate-400">Geladeira de Vacinas (Temp.)</span>
-                                            <span class="px-2 py-0.5 rounded bg-brand-emerald/10 text-brand-emerald border border-brand-emerald/20 font-bold" id="temp-indicator">4.2 °C (Ideal)</span>
-                                        </div>
-                                        <div class="flex items-center justify-between text-xs">
-                                            <span class="text-slate-400">Assinaturas Eletrônicas Termo</span>
-                                            <span class="px-2 py-0.5 rounded bg-brand-emerald/10 text-brand-emerald border border-brand-emerald/20 font-bold">100% Assinados</span>
-                                        </div>
-                                        <div class="flex items-center justify-between text-xs">
-                                            <span class="text-slate-400">Protocolos ISO 9001:2015</span>
-                                            <span class="px-2 py-0.5 rounded bg-brand-emerald/10 text-brand-emerald border border-brand-emerald/20 font-bold">Auditado Conforme</span>
-                                        </div>
-                                    </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- MODULE 3: Central de Atendimento & CRM (WhatsApp Logs) -->
+                            <div class="bg-gray-900/50 border border-gray-800/80 rounded-xl p-5 flex flex-col justify-between">
+                                <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center justify-between font-display">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="message-square" class="w-4 h-4 text-brand-emerald"></i>
+                                        Central CRM & WhatsApp IA
+                                    </span>
+                                    <span class="text-[9px] text-brand-emerald font-semibold font-mono flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-ping"></span>
+                                        Aguardando respostas...
+                                    </span>
+                                </h4>
+                                <!-- Dynamic Chat Logs Terminal -->
+                                <div id="crm-terminal" class="h-44 overflow-y-auto space-y-3 pr-2 scrollbar text-[10px] font-mono bg-gray-950/80 border border-gray-900 rounded-lg p-4 select-none">
+                                    <!-- Dynamic Logs injected here -->
                                 </div>
                             </div>
 
-                            <!-- Continuous Audit Log -->
-                            <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5">
-                                <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
-                                    <span>Log de Rastreabilidade e Auditoria Digital</span>
-                                    <span class="text-[10px] text-brand-emerald font-semibold">Sem desvios detectados</span>
+                            <!-- MODULE 4: Agenda & Calendário -->
+                            <div class="bg-gray-900/50 border border-gray-800/80 rounded-xl p-5">
+                                <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center gap-2 font-display">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-brand-cyan"></i>
+                                    Agenda & Compromissos
                                 </h4>
-                                <div class="text-xs font-mono space-y-2 bg-slate-950/80 border border-slate-900 rounded-lg p-4 h-36 overflow-y-auto" id="quality-logs">
-                                    <div class="text-slate-500">[19:01:00] 🔍 Sensor Geladeira principal: Verificação de temperatura estável em 4.2°C.</div>
-                                    <div class="text-slate-500">[19:03:15] 🔍 Triagem Auditada: Prontuário ID #3094 preenchido em conformidade com normas regulatórias.</div>
-                                    <div class="text-slate-500">[19:06:50] 🔍 Inventário Seguro: Lote de vacinas validado pelo QR code e registrado com sucesso.</div>
+                                
+                                <div class="space-y-3" id="agenda-list">
+                                    <!-- Dynamic Agenda Items render here -->
                                 </div>
                             </div>
                         </div>
@@ -607,175 +409,108 @@
                 </div>
             </div>
 
-            <!-- Switch buttons (For Desktop Dashboard View) -->
-            <div class="max-w-xl mx-auto mt-8 flex justify-center gap-3">
-                <button onclick="switchActiveTab('clinicas')" id="btn-tab-clinicas" class="px-5 py-2.5 rounded-xl border border-brand-cyan/20 bg-brand-cyan/10 text-xs font-semibold text-brand-cyan hover:bg-brand-cyan/20 transition-all flex items-center space-x-2">
-                    <i data-lucide="activity" class="w-4 h-4"></i>
-                    <span>Ver Clínicas</span>
-                </button>
-                <button onclick="switchActiveTab('financeiro')" id="btn-tab-financeiro" class="px-5 py-2.5 rounded-xl border border-slate-850 bg-slate-900/80 text-xs font-semibold text-slate-300 hover:text-white hover:border-brand-accent/50 hover:bg-brand-accent/10 transition-all flex items-center space-x-2">
-                    <i data-lucide="wallet" class="w-4 h-4"></i>
-                    <span>Ver Financeiro</span>
-                </button>
-                <button onclick="switchActiveTab('qualidade')" id="btn-tab-qualidade" class="px-5 py-2.5 rounded-xl border border-slate-850 bg-slate-900/80 text-xs font-semibold text-slate-300 hover:text-white hover:border-brand-emerald/50 hover:bg-brand-emerald/10 transition-all flex items-center space-x-2">
-                    <i data-lucide="award" class="w-4 h-4"></i>
-                    <span>Ver Qualidade</span>
-                </button>
+            <!-- Switch buttons (For Tablet / Desktop alternative display) -->
+            <div class="max-w-2xl mx-auto mt-8 flex flex-wrap justify-center gap-2">
+                <button onclick="switchMode('clinicas')" id="tab-btn-clinicas" class="px-4 py-2 rounded-xl text-xs font-semibold border transition-all"></button>
+                <button onclick="switchMode('juridico')" id="tab-btn-juridico" class="px-4 py-2 rounded-xl text-xs font-semibold border transition-all"></button>
+                <button onclick="switchMode('pets')" id="tab-btn-pets" class="px-4 py-2 rounded-xl text-xs font-semibold border transition-all"></button>
+                <button onclick="switchMode('condominios')" id="tab-btn-condominios" class="px-4 py-2 rounded-xl text-xs font-semibold border transition-all"></button>
             </div>
         </div>
     </section>
 
-    <!-- 5. Diferenciais da BSI -->
-    <section id="diferenciais" class="py-20 md:py-32 relative">
+    <!-- Additional Section: Features Grid -->
+    <section id="solucoes" class="py-20 md:py-32 relative">
+        <div class="absolute bottom-1/4 right-10 w-[500px] h-[500px] glow-orb-emerald -z-10 pointer-events-none"></div>
         <div class="container mx-auto px-6">
             
             <div class="max-w-3xl mx-auto text-center mb-16 md:mb-24">
-                <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3">Por que a BSI?</h2>
-                <p class="text-3xl md:text-4xl font-bold text-white">Sistemas sob Medida vs Softwares Prontos</p>
-                <p class="text-slate-400 mt-4 font-light">Entenda a diferença entre investir em ativos tecnológicos que escalam o seu negócio ou alugar ferramentas engessadas que limitam o seu crescimento.</p>
+                <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3 font-display">Funcionalidades do Sistema</h2>
+                <p class="text-3xl md:text-4xl font-bold text-white font-display">O Coração da Automação da BSI</p>
+                <p class="text-gray-400 mt-4 font-light">Desenvolvemos módulos que trabalham integrados em tempo real, cobrindo todos os gargalos operacionais da sua empresa.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto items-center">
-                <!-- Comparison Card 1: Softwares Genéricos -->
-                <div class="border border-slate-900 bg-brand-dark/30 rounded-2xl p-8 relative opacity-70 hover:opacity-90 transition-opacity">
-                    <div class="absolute top-4 right-4 text-slate-600 font-extrabold text-4xl select-none">✕</div>
-                    <h3 class="text-lg font-bold text-slate-300 mb-6 flex items-center gap-2">
-                        <i data-lucide="alert-octagon" class="w-5 h-5 text-red-400"></i>
-                        Sistemas Genéricos de Mercado
-                    </h3>
-                    <ul class="space-y-4">
-                        <li class="flex items-start text-sm text-slate-450">
-                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-slate-300">Mensalidades eternas por usuário:</strong> Quanto mais sua empresa cresce, mais caro fica o software.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-450">
-                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-slate-300">Zero customização:</strong> Sua equipe precisa mudar de processos para se adequar ao software.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-450">
-                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-slate-300">Suporte lento e impessoal:</strong> Horas na fila para conseguir falar com um bot inútil.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-450">
-                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-slate-300">Dados sequestrados:</strong> Dificuldade extrema para exportar relatórios complexos.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Comparison Card 2: Web Apps BSI -->
-                <div class="border border-brand-accent/30 bg-brand-card/50 rounded-2xl p-8 relative shadow-xl shadow-brand-accent/5 overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/10 rounded-full blur-xl pointer-events-none"></div>
-                    <div class="absolute top-4 right-4 text-brand-accent font-extrabold text-4xl select-none">✓</div>
-                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-cyan"></i>
-                        Web Apps sob Medida BSI
-                    </h3>
-                    <ul class="space-y-4">
-                        <li class="flex items-start text-sm text-slate-300">
-                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-white">Propriedade do ativo:</strong> Sem custos ocultos por volume de usuários. O sistema é seu.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-300">
-                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-white">100% Customizado:</strong> O sistema se molda exatamente à realidade operacional do seu time.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-300">
-                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-white">Suporte com Engenheiros:</strong> Acesso direto aos especialistas de desenvolvimento do seu projeto.</span>
-                        </li>
-                        <li class="flex items-start text-sm text-slate-300">
-                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
-                            <span><strong class="text-white">Integração com IA avançada:</strong> Relatórios preditivos, WhatsApp automatizado e mais.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Lead Capture Form / Contato -->
-    <section id="contato" class="py-20 md:py-32 relative bg-slate-950/40">
-        <div class="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] glow-orb-cyan -z-10 pointer-events-none"></div>
-        <div class="container mx-auto px-6">
-            <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <!-- Left text column -->
-                <div>
-                    <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3">Fale Conosco</h2>
-                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-6">Pronto para dar o próximo passo?</h3>
-                    <p class="text-slate-400 font-light leading-relaxed mb-8">
-                        Solicite uma sessão estratégica gratuita com nossos engenheiros de software e UI/UX. Vamos desenhar juntos o escopo inicial do seu Web App ideal e estimar o ROI esperado.
-                    </p>
-                    
-                    <div class="space-y-4">
-                        <div class="flex items-center space-x-3 text-slate-350">
-                            <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-accent">
-                                <i data-lucide="mail" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-sm">contato@balbueno.com</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 1: Atendimento CRM -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-cyan/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl group-hover:bg-brand-cyan/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="message-square" class="w-6 h-6"></i>
                         </div>
-                        <div class="flex items-center space-x-3 text-slate-350">
-                            <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-cyan">
-                                <i data-lucide="globe" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-sm">www.balbueno.com</span>
-                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Gestão de Atendimentos</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Centralize e automatize o contato com seus clientes. Nossa IA engaja conversas inteligentes e naturais baseadas nos manuais do seu negócio.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Right Form Column -->
-                <div class="bg-brand-card/30 border border-slate-800 rounded-2xl p-6 md:p-8 backdrop-blur-sm">
-                    <form id="lead-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                        <div>
-                            <label for="name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nome Completo</label>
-                            <input type="text" id="name" required class="w-full bg-brand-dark/60 border border-slate-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" placeholder="Ex: Eduardo Balbueno">
+                <!-- Card 2: Estoque Inteligente -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/5 rounded-full blur-2xl group-hover:bg-brand-accent/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="package" class="w-6 h-6"></i>
                         </div>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">E-mail Corporativo</label>
-                                <input type="email" id="email" required class="w-full bg-brand-dark/60 border border-slate-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" placeholder="Ex: eduardo@empresa.com">
-                            </div>
-                            <div>
-                                <label for="phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Telefone / WhatsApp</label>
-                                <input type="tel" id="phone" required class="w-full bg-brand-dark/60 border border-slate-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors" placeholder="(00) 99999-9999">
-                            </div>
-                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Estoque Touchless</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Substitua planilhas do Excel. O sistema monitora insumos em tempo real, dispara alertas de vencimento ou falta e recomenda compras autônomas.
+                        </p>
+                    </div>
+                </div>
 
-                        <div>
-                            <label for="segment" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Segmento Principal</label>
-                            <div class="relative">
-                                <select id="segment" required class="w-full bg-brand-dark/60 border border-slate-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-none transition-colors appearance-none cursor-pointer">
-                                    <option value="" disabled selected>Selecione um segmento</option>
-                                    <option value="clinica">Gestão de Clínicas Médicas</option>
-                                    <option value="financeiro">Gerenciamento Financeiro</option>
-                                    <option value="qualidade">Gestão de Qualidade</option>
-                                    <option value="outros">Outros Segmentos</option>
-                                </select>
-                                <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400">
-                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                                </div>
-                            </div>
+                <!-- Card 3: Agenda Preditiva -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-emerald/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-emerald/5 rounded-full blur-2xl group-hover:bg-brand-emerald/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="calendar" class="w-6 h-6"></i>
                         </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Agenda Preditiva</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Organize horários e evite faltas. Agentes virtuais realizam a confirmação ativa via WhatsApp de forma autônoma e gerenciam as filas de espera.
+                        </p>
+                    </div>
+                </div>
 
-                        <div>
-                            <label for="message" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Como podemos te ajudar?</label>
-                            <textarea id="message" rows="3" required class="w-full bg-brand-dark/60 border border-slate-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-colors resize-none" placeholder="Conte brevemente sobre o seu processo operacional atual..."></textarea>
+                <!-- Card 4: Lembretes Autônomos -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-cyan/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl group-hover:bg-brand-cyan/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="bell" class="w-6 h-6"></i>
                         </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Lembretes Inteligentes</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Dispare lembretes de retorno, notas fiscais geradas ou alertas operacionais automaticamente aos clientes com base em regras e logs do sistema.
+                        </p>
+                    </div>
+                </div>
 
-                        <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-cyan text-sm font-bold text-white shadow-lg shadow-brand-accent/20 hover:shadow-brand-accent/30 transition-all flex items-center justify-center gap-2">
-                            <span>Solicitar Sessão Estratégica</span>
-                        </button>
-                    </form>
-                    
-                    <!-- Form Success Message (Hidden by default) -->
-                    <div id="form-success" class="hidden text-center py-8">
-                        <div class="w-16 h-16 bg-brand-emerald/10 border border-brand-emerald/30 rounded-full flex items-center justify-center text-brand-emerald mx-auto mb-4">
-                            <i data-lucide="check-circle" class="w-8 h-8"></i>
+                <!-- Card 5: Cérebro IA Customizado -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/5 rounded-full blur-2xl group-hover:bg-brand-accent/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="brain-circuit" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Solicitação Enviada!</h4>
-                        <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
-                            Agradecemos seu contato. Nossos engenheiros de software irão analisar seus dados e retornar em até 2 horas úteis.
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Cérebro IA Treinável</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Faça upload dos seus próprios bancos de dados ou manuais. A IA responde dúvidas de clientes e auxilia a operação com conformidade máxima.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6: Histórico Integrado -->
+                <div class="group relative rounded-2xl border border-gray-800 bg-brand-card/40 p-8 hover:border-brand-emerald/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-emerald/5 rounded-full blur-2xl group-hover:bg-brand-emerald/10 transition-colors pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="history" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 font-display">Histórico de Atendimentos</h3>
+                        <p class="text-gray-450 text-sm font-light leading-relaxed">
+                            Centralize logs completos de interações de cada cliente. Tenha auditorias auditáveis de ponta a ponta sobre cada processo e ação tomada.
                         </p>
                     </div>
                 </div>
@@ -783,49 +518,200 @@
         </div>
     </section>
 
-    <!-- 7. Footer -->
-    <footer class="border-t border-slate-900 bg-brand-deep/80 py-12">
+    <!-- Differences: Custom Web Apps vs Off-the-shelf Software -->
+    <section id="diferenciais" class="py-20 md:py-32 bg-gray-950/40 relative">
+        <div class="container mx-auto px-6">
+            
+            <div class="max-w-3xl mx-auto text-center mb-16 md:mb-24">
+                <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3 font-display">BSI vs Sistemas Engessados</h2>
+                <p class="text-3xl md:text-4xl font-bold text-white font-display">Sistemas Prontos vs Ativos sob Medida</p>
+                <p class="text-gray-400 mt-4 font-light">Você prefere moldar sua empresa a softwares engessados de terceiros ou possuir um sistema único desenvolvido para seus exatos processos?</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto items-center">
+                <!-- Generic Software -->
+                <div class="border border-gray-900 bg-brand-dark/30 rounded-2xl p-8 relative opacity-75 hover:opacity-100 transition-opacity">
+                    <div class="absolute top-4 right-4 text-red-500 font-extrabold text-3xl select-none font-display">✕</div>
+                    <h3 class="text-lg font-bold text-gray-300 mb-6 flex items-center gap-2 font-display">
+                        <i data-lucide="alert-octagon" class="w-5 h-5 text-red-500"></i>
+                        Sistemas Genéricos de Mercado
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start text-sm text-gray-400">
+                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-gray-300">Mensalidades por usuário:</strong> Custos pesados que limitam sua expansão e novas contratações.</span>
+                        </li>
+                        <li class="flex items-start text-sm text-gray-400">
+                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-gray-300">Adequação forçada:</strong> Sua empresa muda fluxos operacionais para caber nas limitações dele.</span>
+                        </li>
+                        <li class="flex items-start text-sm text-gray-400">
+                            <i data-lucide="x" class="w-5 h-5 text-red-500 mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-gray-300">Suporte robotizado:</strong> Demora crônica e bot de chat que nunca resolve problemas complexos.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BSI Custom System -->
+                <div class="border border-brand-accent/30 bg-brand-card/50 rounded-2xl p-8 relative shadow-xl shadow-brand-accent/5 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/10 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="absolute top-4 right-4 text-brand-cyan font-extrabold text-3xl select-none font-display">✓</div>
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2 font-display">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-brand-cyan"></i>
+                        Web Apps sob Medida BSI
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start text-sm text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Seu Ativo Tecnológico:</strong> Sem cobrança extra por novos funcionários. Licenciamento livre e seu.</span>
+                        </li>
+                        <li class="flex items-start text-sm text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Moldagem Perfeita:</strong> O software é modelado de acordo com seu checklist e rotinas.</span>
+                        </li>
+                        <li class="flex items-start text-sm text-gray-300">
+                            <i data-lucide="check" class="w-5 h-5 text-brand-emerald mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Suporte Técnico Direto:</strong> Contato facilitado diretamente com a equipe de engenheiros desenvolvedores.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture Form Section -->
+    <section id="contato" class="py-20 md:py-32 relative bg-gray-950/60 border-t border-gray-900">
+        <div class="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] glow-orb-cyan -z-10 pointer-events-none"></div>
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Info Column -->
+                <div>
+                    <h2 class="text-xs font-semibold text-brand-accent uppercase tracking-widest mb-3 font-display">Sessão Estratégica</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-6 font-display">Pronto para ter seu Web App Inteligente?</h3>
+                    <p class="text-gray-400 font-light leading-relaxed mb-8">
+                        Entre em contato conosco hoje mesmo. Agendaremos uma videoconferência gratuita com nossos arquitetos de software e engenheiros de IA para estruturar os gargalos operacionais da sua empresa e estimar o ROI esperado.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <div class="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-brand-accent">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-sm">contato@balbueno.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <div class="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-brand-cyan">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-sm">www.balbueno.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="bg-brand-card/30 border border-gray-850 rounded-2xl p-6 md:p-8 backdrop-blur-sm relative">
+                    <form id="lead-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 font-mono">Nome Completo</label>
+                            <input type="text" id="name" required class="w-full bg-gray-950/60 border border-gray-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors" placeholder="Ex: Eduardo Balbueno">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 font-mono">E-mail Corporativo</label>
+                                <input type="email" id="email" required class="w-full bg-gray-950/60 border border-gray-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors" placeholder="Ex: eduardo@empresa.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 font-mono">WhatsApp</label>
+                                <input type="tel" id="phone" required class="w-full bg-gray-950/60 border border-gray-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors" placeholder="(51) 99999-9999">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="segment" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 font-mono">Segmento Operacional</label>
+                            <div class="relative">
+                                <select id="segment" required class="w-full bg-gray-950/60 border border-gray-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-gray-350 focus:outline-none transition-colors appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Selecione seu segmento...</option>
+                                    <option value="saude">🩺 Clínicas & Saúde</option>
+                                    <option value="juridico">⚖️ Serviços Jurídicos</option>
+                                    <option value="pets">🐾 Pet Shops & Drogarias</option>
+                                    <option value="condominios">🏢 Gestão de Condomínios</option>
+                                    <option value="outros">💡 Outro segmento operacional</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-500">
+                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 font-mono">Principais Dores ou Processos manuais</label>
+                            <textarea id="message" rows="3" required class="w-full bg-gray-950/60 border border-gray-800 focus:border-brand-accent rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors resize-none" placeholder="Quais planilhas ou tarefas tomam mais tempo no seu dia a dia?"></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-cyan text-sm font-bold text-white shadow-lg shadow-brand-accent/20 hover:shadow-brand-accent/30 transition-all flex items-center justify-center gap-2">
+                            <span>Solicitar Demonstração</span>
+                        </button>
+                    </form>
+                    
+                    <!-- Form Success Message (Hidden by default) -->
+                    <div id="form-success" class="hidden text-center py-8">
+                        <div class="w-16 h-16 bg-brand-emerald/10 border border-brand-emerald/30 rounded-full flex items-center justify-center text-brand-emerald mx-auto mb-4">
+                            <i data-lucide="check" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-2 font-display">Solicitação Enviada!</h4>
+                        <p class="text-xs text-gray-400 max-w-sm mx-auto leading-relaxed">
+                            Agradecemos seu interesse. Nossos engenheiros de software irão analisar seus dados e entrar em contato em até 2 horas úteis pelo WhatsApp cadastrado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-900 bg-brand-dark/90 py-12">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-center gap-8">
                 <!-- Branding Column -->
                 <div class="flex flex-col items-center md:items-start text-center md:text-left">
-                    <a href="#" class="flex items-center space-x-2 group mb-4">
+                    <a href="#" class="flex items-center space-x-2.5 mb-4 group">
                         <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-accent to-brand-cyan">
                             <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
                         </div>
-                        <span class="text-lg font-extrabold tracking-tight text-white leading-none">BSI</span>
+                        <span class="text-lg font-extrabold tracking-tight text-white leading-none font-display">BSI</span>
                     </a>
-                    <p class="text-[11px] text-slate-500 font-light max-w-xs">
+                    <p class="text-[11px] text-gray-500 font-light max-w-xs leading-relaxed">
                         BSI - Balbueno Soluções Integradas LTDA.<br>
-                        Focados em automatizar negócios através de software de alto desempenho e IA.
+                        Criando Web Apps sob Medida integrados com IA.
                     </p>
                 </div>
 
                 <!-- Footer Navigation -->
-                <div class="flex flex-wrap justify-center gap-8 text-xs font-semibold text-slate-450">
+                <div class="flex flex-wrap justify-center gap-8 text-xs font-semibold text-gray-400">
                     <a href="#solucoes" class="hover:text-white transition-colors">Soluções</a>
                     <a href="#prototipo" class="hover:text-white transition-colors">Protótipo</a>
                     <a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a>
                     <a href="#contato" class="hover:text-white transition-colors">Contato</a>
                 </div>
 
-                <!-- Social / Utility Column -->
+                <!-- Social & Copyright -->
                 <div class="flex flex-col items-center md:items-end text-center md:text-right gap-2">
                     <div class="flex space-x-4">
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-2 bg-slate-900 rounded-lg hover:text-white hover:bg-slate-800 transition-all border border-slate-850" aria-label="LinkedIn">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-2 bg-gray-900 rounded-lg hover:text-white hover:bg-gray-800 transition-all border border-gray-800" aria-label="LinkedIn">
                             <i data-lucide="linkedin" class="w-4 h-4"></i>
                         </a>
-                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2 bg-slate-900 rounded-lg hover:text-white hover:bg-slate-800 transition-all border border-slate-850" aria-label="GitHub">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2 bg-gray-900 rounded-lg hover:text-white hover:bg-gray-800 transition-all border border-gray-800" aria-label="GitHub">
                             <i data-lucide="github" class="w-4 h-4"></i>
                         </a>
                     </div>
-                    <span class="text-[10px] text-slate-600 mt-2">&copy; <span id="current-year">2026</span> balbueno.com. Todos os direitos reservados.</span>
+                    <span class="text-[10px] text-gray-600 mt-2 font-mono">&copy; <span id="current-year">2026</span> balbueno.com. Todos os direitos reservados.</span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- INTERACTIVE SCRIPTS -->
+    <!-- INTERACTIVE DASHBOARD SIMULATION SCRIPTS -->
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
@@ -845,7 +731,6 @@
             lucide.createIcons();
         });
 
-        // Close mobile menu when links are clicked
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
@@ -854,203 +739,308 @@
             });
         });
 
-        // 2. Interactive Prototype Tab Switcher
-        const activeTabClasses = ['bg-gradient-to-r', 'from-brand-accent/20', 'to-brand-cyan/20', 'text-brand-cyan', 'border-brand-cyan/50'];
-        const inactiveTabClasses = ['text-slate-400', 'hover:text-white', 'hover:bg-slate-800/40'];
+        // 2. Industry Mode Data Definition
+        const industryModes = {
+            clinicas: {
+                title: "Clínicas & Saúde",
+                desc: "Prontuário inteligente, diagnósticos guiados e controle de insumos médicos.",
+                icon: "activity",
+                themeColor: "brand-cyan",
+                themeHex: "#06b6d4",
+                brain: {
+                    file: "protocolos_pediatria_v3.pdf",
+                    info: "Treinando com 142 páginas"
+                },
+                stock: [
+                    { name: "Vacina BCG (Tuberculose)", qty: 150, unit: "doses", max: 200, color: "bg-brand-cyan" },
+                    { name: "Vacina Influenza (Gripe)", qty: 14, unit: "doses", max: 100, color: "bg-red-500", critical: true },
+                    { name: "Vacina Hepatite B", qty: 45, unit: "doses", max: 100, color: "bg-brand-cyan" }
+                ],
+                crm: [
+                    { time: "18:42:01", type: "bot", msg: "Olá Mariana, confirmamos sua vacina de Hepatite B amanhã às 14:00h?" },
+                    { time: "18:43:10", type: "user", msg: "Sim, confirmado! Muito obrigada pelo aviso." },
+                    { time: "18:43:12", type: "system", msg: "Dose bloqueada no estoque. Agenda atualizada." }
+                ],
+                agenda: [
+                    { time: "09:00", title: "Dr. Marcos (Pediatria)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "10:30", title: "Dra. Amanda (Imunologia)", status: "Aguardando", color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20" },
+                    { time: "14:00", title: "Mariana Silva (Hepatite B)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" }
+                ],
+                replacements: [
+                    "🤖 IA: Olá José, notamos que o reforço da Antitetânica está disponível. Deseja agendar para quinta-feira?",
+                    "👤 José R.: Sim, de preferência na parte da manhã.",
+                    "✅ IA: Confirmado para quinta às 09:30h. Notificação enviada!"
+                ]
+            },
+            juridico: {
+                title: "Serviços Jurídicos & Advocacia",
+                desc: "Análise de peças jurídicas, leitura automática de diários oficiais e controle de prazos.",
+                icon: "scale",
+                themeColor: "brand-accent",
+                themeHex: "#3b82f6",
+                brain: {
+                    file: "jurisprudencia_tribunais_superiores.csv",
+                    info: "Treinando com 12,400 registros"
+                },
+                stock: [
+                    { name: "Petições Iniciais Padrão", qty: 88, unit: "modelos", max: 100, color: "bg-brand-accent" },
+                    { name: "Minutas de Recurso Especial", qty: 3, unit: "modelos", max: 50, color: "bg-red-500", critical: true },
+                    { name: "Contratos de Honorários", qty: 52, unit: "arquivos", max: 100, color: "bg-brand-accent" }
+                ],
+                crm: [
+                    { time: "18:31:12", type: "bot", msg: "Doutor, o prazo para Recurso no Proc. #1082-SP encerra em 48h. Minutar?" },
+                    { time: "18:32:05", type: "user", msg: "Sim, use a tese de súmula 343 como base." },
+                    { time: "18:32:10", type: "system", msg: "Peça jurídica esboçada pela IA e adicionada à nuvem." }
+                ],
+                agenda: [
+                    { time: "10:00", title: "Audiência Conciliação (Vara Cível)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "11:30", title: "Reunião de Escopo: Holding Familiar", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "16:00", title: "Entrega de Memoriais (Proc. #409)", status: "Aguardando", color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20" }
+                ],
+                replacements: [
+                    "🤖 IA: Prezado Dr. André, o diário da justiça publicou nova intimação sobre o processo #4912.",
+                    "👤 Dr. André: Analise a decisão e gere os pontos chaves.",
+                    "✅ IA: Análise concluída: Prazo de 15 dias iniciado. Tipo: Apelação."
+                ]
+            },
+            pets: {
+                title: "Pet Shops & Drogarias",
+                desc: "Rastreamento inteligente de insumos críticos, agendamento de serviços e alertas de vacinação animal.",
+                icon: "dog",
+                themeColor: "brand-emerald",
+                themeHex: "#10b981",
+                brain: {
+                    file: "registro_medicamentos_anvisa.json",
+                    info: "Treinando com 8,500 bulas e normas"
+                },
+                stock: [
+                    { name: "Ração Premium Cães 15kg", qty: 40, unit: "sacos", max: 50, color: "bg-brand-emerald" },
+                    { name: "Vacina Antirrábica Veterinária", qty: 2, unit: "doses", max: 50, color: "bg-red-500", critical: true },
+                    { name: "Antibiótico Cefalexina Cães", qty: 22, unit: "caixas", max: 50, color: "bg-brand-emerald" }
+                ],
+                crm: [
+                    { time: "18:15:20", type: "bot", msg: "Olá Ricardo, o banho e tosa do Max está marcado para amanhã às 09:00. Confirma?" },
+                    { time: "18:16:00", type: "user", msg: "Sim, e adicione a aplicação da antirrábica." },
+                    { time: "18:16:04", type: "system", msg: "Serviço adicionado. Lote vacina reservado." }
+                ],
+                agenda: [
+                    { time: "08:30", title: "Banho & Tosa: Max (Poodle)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "10:00", title: "Consulta Veterinária: Bella (Persa)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "15:30", title: "Aplicação Medicamento: Thor (Golden)", status: "Aguardando", color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20" }
+                ],
+                replacements: [
+                    "🤖 IA: Olá Cláudia, a ração do Rex está acabando. Deseja pedir reposição automática?",
+                    "👤 Cláudia F.: Sim, por favor, envie o link de pagamento Pix.",
+                    "✅ IA: Pix enviado! Ração separada no almoxarifado."
+                ]
+            },
+            condominios: {
+                title: "Gestão Condominial Inteligente",
+                desc: "Consultas de regimento interno com IA, agendamento de reparos e alertas de manutenção de ativos.",
+                icon: "building-2",
+                themeColor: "brand-cyan",
+                themeHex: "#06b6d4",
+                brain: {
+                    file: "regimento_interno_e_atas.pdf",
+                    info: "Treinando com 310 páginas"
+                },
+                stock: [
+                    { name: "Lâmpadas LED Corredor 15W", qty: 60, unit: "unidades", max: 80, color: "bg-brand-cyan" },
+                    { name: "Cloro Piscina (Tambor 50kg)", qty: 1, unit: "tambor", max: 10, color: "bg-red-500", critical: true },
+                    { name: "Filtros de Ar Condicionado", qty: 8, unit: "unidades", max: 20, color: "bg-brand-cyan" }
+                ],
+                crm: [
+                    { time: "18:01:45", type: "bot", msg: "Prezado Síndico, morador do Apto 42 abriu chamado de infiltração na garagem." },
+                    { time: "18:02:12", type: "user", msg: "Acione o encanador da equipe hidráulica urgente." },
+                    { time: "18:02:18", type: "system", msg: "Chamado enviado via WhatsApp. SLA de 2h ativo." }
+                ],
+                agenda: [
+                    { time: "09:30", title: "Manutenção Elevador Principal", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "14:00", title: "Vistoria Geral: Salão de Festas", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+                    { time: "19:30", title: "Assembleia Geral Ordinária (Online)", status: "Aguardando", color: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20" }
+                ],
+                replacements: [
+                    "🤖 IA: Olá Marcelo (Apto 101), de acordo com a Convenção (Cláusula 14), mudanças só são permitidas em dias úteis das 8h às 18h.",
+                    "👤 Marcelo: Ok, vou reagendar o frete. Obrigado.",
+                    "✅ IA: Sem problemas! Chat encerrado. Dúvida respondida."
+                ]
+            }
+        };
 
-        function switchActiveTab(tabName) {
-            // Define all tab content IDs
-            const tabContents = {
-                clinicas: 'tab-content-clinicas',
-                financeiro: 'tab-content-financeiro',
-                qualidade: 'tab-content-qualidade'
-            };
+        let currentActiveMode = 'clinicas';
+        let globalActionsCount = 1402;
+        let crmLogsCounter = 0;
 
-            // Define side tabs IDs
-            const sideTabs = {
-                clinicas: 'side-tab-clinicas',
-                financeiro: 'side-tab-financeiro',
-                qualidade: 'side-tab-qualidade'
-            };
+        // Button/Tab Rendering Setup
+        function renderBottomTabs() {
+            const keys = Object.keys(industryModes);
+            keys.forEach(key => {
+                const btn = document.getElementById(`tab-btn-${key}`);
+                const data = industryModes[key];
+                
+                // Set default text/label
+                btn.innerHTML = `<i data-lucide="${data.icon}" class="w-4 h-4 mr-1"></i> ${data.title}`;
+            });
+            lucide.createIcons();
+        }
 
-            // Define button tabs IDs (bottom desktop controls)
-            const btnTabs = {
-                clinicas: 'btn-tab-clinicas',
-                financeiro: 'btn-tab-financeiro',
-                qualidade: 'btn-tab-qualidade'
-            };
+        // Active State Classes Toggle
+        function switchMode(modeKey) {
+            currentActiveMode = modeKey;
+            const keys = Object.keys(industryModes);
+            const activeData = industryModes[modeKey];
 
-            // Titles and subtitles depending on active tab
-            const headerTitles = {
-                clinicas: { title: 'Clínica & Gestão de Vacinas', subtitle: 'Status em tempo real integrado ao estoque e WhatsApp' },
-                financeiro: { title: 'Conciliação Financeira Autônoma', subtitle: 'Notas fiscais auditadas e reconciliadas em tempo real com IA' },
-                qualidade: { title: 'Qualidade & Rastreabilidade de Processos', subtitle: 'Indicadores contínuos de conformidade e auditoria ISO' }
-            };
+            // 1. Update Title and Desc
+            document.getElementById('workspace-title').textContent = activeData.title;
+            document.getElementById('workspace-desc').textContent = activeData.desc;
 
-            // Update Header Text
-            document.getElementById('panel-title').textContent = headerTitles[tabName].title;
-            document.getElementById('panel-subtitle').textContent = headerTitles[tabName].subtitle;
+            // 2. Update Cérebro IA module
+            document.getElementById('brain-filename').textContent = activeData.brain.file;
+            document.getElementById('brain-filesize').textContent = activeData.brain.info;
+            
+            // Randomize progress bar slightly upon load to give interactive feedback
+            const randomProgress = Math.floor(Math.random() * 20) + 70; // 70-90%
+            document.getElementById('brain-progress-text').textContent = `${randomProgress}%`;
+            document.getElementById('brain-progress-bar').style.width = `${randomProgress}%`;
 
-            // Loop and toggle views / classes
-            Object.keys(tabContents).forEach(key => {
-                const contentEl = document.getElementById(tabContents[key]);
-                const sideEl = document.getElementById(sideTabs[key]);
-                const btnEl = document.getElementById(btnTabs[key]);
+            // 3. Render Stock Items
+            const stockContainer = document.getElementById('stock-list');
+            stockContainer.innerHTML = '';
+            activeData.stock.forEach(item => {
+                const pct = (item.qty / item.max) * 100;
+                const alertTag = item.critical ? `<span class="text-[8px] text-red-400 bg-red-950/40 px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">REPOSIÇÃO</span>` : '';
+                
+                const itemHtml = `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-300 font-medium flex items-center gap-1.5 truncate">
+                                ${item.name} ${alertTag}
+                            </span>
+                            <span class="text-gray-400 font-bold font-mono">${item.qty} ${item.unit}</span>
+                        </div>
+                        <div class="w-full bg-gray-950 h-2 rounded-full overflow-hidden border border-gray-850">
+                            <div class="${item.color} h-full rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+                stockContainer.insertAdjacentHTML('beforeend', itemHtml);
+            });
 
-                if (key === tabName) {
-                    // Show Content
-                    contentEl.classList.remove('hidden');
-                    
-                    // Style Sidebar
-                    sideEl.classList.remove(...inactiveTabClasses);
-                    sideEl.classList.add(...activeTabClasses);
+            // 4. Render CRM/WhatsApp Logs
+            const crmContainer = document.getElementById('crm-terminal');
+            crmContainer.innerHTML = '';
+            activeData.crm.forEach(log => {
+                let colorClass = 'text-gray-500';
+                if (log.type === 'user') colorClass = `text-${activeData.themeColor}`;
+                if (log.type === 'system') colorClass = 'text-brand-emerald';
 
-                    // Style Bottom Buttons
-                    btnEl.className = `px-5 py-2.5 rounded-xl border border-${getThemeColor(key)}/20 bg-${getThemeColor(key)}/10 text-xs font-semibold text-${getThemeColor(key)} hover:bg-${getThemeColor(key)}/20 transition-all flex items-center space-x-2`;
+                const logHtml = `<div class="${colorClass}">[${log.time}] ${log.type === 'bot' ? '🤖 IA' : (log.type === 'user' ? '👤 Cliente' : '✅ Sistema')}: ${log.msg}</div>`;
+                crmContainer.insertAdjacentHTML('beforeend', logHtml);
+            });
+            crmContainer.scrollTop = crmContainer.scrollHeight;
+
+            // 5. Render Agenda Items
+            const agendaContainer = document.getElementById('agenda-list');
+            agendaContainer.innerHTML = '';
+            activeData.agenda.forEach(item => {
+                const agendaHtml = `
+                    <div class="flex items-center justify-between p-2.5 bg-gray-950/60 border border-gray-900 rounded-lg hover:border-gray-800 transition-colors">
+                        <div class="flex items-center space-x-3 truncate">
+                            <span class="text-xs font-mono font-bold text-gray-500">${item.time}</span>
+                            <span class="text-xs text-gray-200 font-medium truncate">${item.title}</span>
+                        </div>
+                        <span class="px-2 py-0.5 text-[9px] font-bold tracking-wider rounded border ${item.color}">${item.status}</span>
+                    </div>
+                `;
+                agendaContainer.insertAdjacentHTML('beforeend', agendaHtml);
+            });
+
+            // 6. Style Sidebar & Bottom buttons
+            const activeSidebarClass = ['bg-gradient-to-r', 'from-brand-accent/20', 'to-brand-cyan/20', 'text-brand-cyan', 'border-l-4', 'border-brand-cyan'];
+            const inactiveSidebarClass = ['text-gray-400', 'hover:text-white', 'hover:bg-gray-900/40'];
+
+            keys.forEach(key => {
+                const sBtn = document.getElementById(`side-btn-${key}`);
+                const bBtn = document.getElementById(`tab-btn-${key}`);
+
+                if (key === modeKey) {
+                    sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all " + activeSidebarClass.join(' ');
+                    bBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold transition-all border border-${activeData.themeColor}/40 bg-${activeData.themeColor}/10 text-white`;
                 } else {
-                    // Hide Content
-                    contentEl.classList.add('hidden');
-                    
-                    // Unstyle Sidebar
-                    sideEl.classList.remove(...activeTabClasses);
-                    sideEl.classList.add(...inactiveTabClasses);
-
-                    // Unstyle Bottom Buttons
-                    btnEl.className = "px-5 py-2.5 rounded-xl border border-slate-850 bg-slate-900/80 text-xs font-semibold text-slate-300 hover:text-white hover:border-brand-accent/50 hover:bg-brand-accent/10 transition-all flex items-center space-x-2";
+                    sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all " + inactiveSidebarClass.join(' ');
+                    bBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold transition-all border border-gray-800 bg-gray-900/60 text-gray-450 hover:text-white hover:border-gray-700`;
                 }
             });
+
+            lucide.createIcons();
         }
 
-        function getThemeColor(tab) {
-            if (tab === 'clinicas') return 'brand-cyan';
-            if (tab === 'financeiro') return 'brand-accent';
-            return 'brand-emerald';
-        }
+        // Initialize default view
+        renderBottomTabs();
+        switchMode('clinicas');
 
-        // Initialize state for the first tab
-        switchActiveTab('clinicas');
-
-        // 3. Dynamic Live Logs Simulations (setInterval)
-        
-        // Simulação WhatsApp (Aba Clínicas)
-        const whatsappLogsContainer = document.getElementById('whatsapp-logs');
-        const whatsappSampleMessages = [
-            { sender: '🤖 IA', text: 'Olá Carlos Alberto, seu agendamento de BCG foi confirmado para amanhã às 10:30h. Podemos confirmar?', class: 'text-slate-500' },
-            { sender: '👤 Carlos A.', text: 'Confirmado! Estarei aí no horário.', class: 'text-brand-cyan' },
-            { sender: '✅ IA', text: 'Perfeito, Carlos! Prontuário pré-preenchido e dose reservada no estoque.', class: 'text-brand-emerald' },
-            { sender: '🤖 IA', text: 'Olá Fernanda, identificamos que seu lote de reforço da Hepatite B está disponível. Gostaria de agendar para sexta às 16h?', class: 'text-slate-500' },
-            { sender: '👤 Fernanda G.', text: 'Sim, pode marcar por favor.', class: 'text-brand-cyan' },
-            { sender: '✅ IA', text: 'Confirmado! Agendamento registrado. Vaga reservada.', class: 'text-brand-emerald' }
-        ];
-        let waMsgIndex = 0;
-
-        // Simulação Financeira
-        const reconciledCountEl = document.getElementById('reconciled-count');
-        const financialLogsContainer = document.getElementById('financial-logs');
-        const reconciliationBar = document.getElementById('reconciliation-bar');
-        const reconciliationPercentage = document.getElementById('reconciliation-percentage');
-        let reconciledCount = 47;
-        let reconPercentageValue = 89;
-
-        const financialSampleLogs = [
-            "🟢 PIX Recebido: R$ 420,00 - Conciliado c/ Prontuário ID #3098.",
-            "🟢 NFS-e Emitida: Nota Fiscal #4811 gerada e enviada para Prefeitura.",
-            "🟢 Cartão de Crédito Autenticado: R$ 120,00 - Baixado automaticamente.",
-            "🟢 Conciliação: Repasse convênio Unimed processado com sucesso.",
-            "🟢 Alerta IA: Nota fiscal de compra casada c/ extrato bancário em 0.1ms."
-        ];
-        let finLogIndex = 0;
-
-        // Simulação Qualidade
-        const complianceScoreEl = document.getElementById('compliance-score');
-        const complianceCircle = document.getElementById('compliance-circle');
-        const tempIndicator = document.getElementById('temp-indicator');
-        const qualityLogsContainer = document.getElementById('quality-logs');
-        const qualitySampleLogs = [
-            "🔍 Sensor Geladeira principal: Verificação de temperatura estável em 4.3°C.",
-            "🔍 Auditoria Automática: Assinatura do termo de consentimento validada para Paciente #3098.",
-            "🔍 Sensor Geladeira principal: Verificação de temperatura estável em 4.1°C.",
-            "🔍 Checklist Digital: Protocolo de conservação de vacinas auditado com sucesso."
-        ];
-        let qualLogIndex = 0;
-
-        // Global interval simulation loop
+        // 3. Dynamic Live Logs Interval loop
         setInterval(() => {
             const now = new Date();
             const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
 
-            // --- Simulação Clínicas: Adicionar Logs do WhatsApp ---
+            // Increase global autonomous actions count
+            globalActionsCount += Math.floor(Math.random() * 3) + 1;
+            document.getElementById('global-actions-counter').textContent = globalActionsCount.toLocaleString('pt-BR');
+
+            // Get current active mode data
+            const activeData = industryModes[currentActiveMode];
+
+            // Animate Cérebro IA Progress bar in loop
+            const progressTextEl = document.getElementById('brain-progress-text');
+            const progressBarEl = document.getElementById('brain-progress-bar');
+            let progressVal = parseInt(progressTextEl.textContent);
+            
+            if (progressVal >= 100) {
+                progressVal = 0;
+            } else {
+                progressVal += Math.floor(Math.random() * 8) + 3;
+                if (progressVal > 100) progressVal = 100;
+            }
+            progressTextEl.textContent = `${progressVal}%`;
+            progressBarEl.style.width = `${progressVal}%`;
+            
+            if (progressVal === 100) {
+                progressTextEl.innerHTML = `<span class="text-brand-emerald font-bold">Base Sincronizada!</span>`;
+            }
+
+            // Append live simulated WhatsApp Outreach logs in terminal
+            const crmContainer = document.getElementById('crm-terminal');
+            
             if (Math.random() > 0.4) {
-                const log = whatsappSampleMessages[waMsgIndex % whatsappSampleMessages.length];
-                const msgEl = document.createElement('div');
-                msgEl.className = log.class;
-                msgEl.innerHTML = `[${timeStr}] ${log.sender}: ${log.text}`;
-                whatsappLogsContainer.appendChild(msgEl);
-                whatsappLogsContainer.scrollTop = whatsappLogsContainer.scrollHeight;
-                waMsgIndex++;
-
-                // Flutuar estoque crítico de Influenza
-                const stockInfluenzaEl = document.getElementById('stock-influenza');
-                const barInfluenza = document.getElementById('bar-influenza');
-                let currentInfluenzaStock = parseInt(stockInfluenzaEl.innerText);
+                const repMsg = activeData.replacements[crmLogsCounter % activeData.replacements.length];
                 
-                if (Math.random() > 0.7) {
-                    if (currentInfluenzaStock > 5 && Math.random() > 0.5) {
-                        currentInfluenzaStock--;
-                        whatsappLogsContainer.insertAdjacentHTML('beforeend', `<div class="text-yellow-400">[${timeStr}] ⚠️ Alerta Estoque: Vacina Influenza baixada para ${currentInfluenzaStock} doses.</div>`);
-                    } else if (currentInfluenzaStock < 18) {
-                        currentInfluenzaStock++;
-                        whatsappLogsContainer.insertAdjacentHTML('beforeend', `<div class="text-brand-emerald">[${timeStr}] 📦 Reposição: Lote de Influenza recebido. Novo total: ${currentInfluenzaStock} doses.</div>`);
+                let colorClass = 'text-gray-500';
+                if (repMsg.startsWith('👤')) colorClass = `text-${activeData.themeColor}`;
+                if (repMsg.startsWith('✅')) colorClass = 'text-brand-emerald';
+
+                const newLogHtml = `<div class="${colorClass}">[${timeStr}] ${repMsg}</div>`;
+                crmContainer.insertAdjacentHTML('beforeend', newLogHtml);
+                crmContainer.scrollTop = crmContainer.scrollHeight;
+
+                crmLogsCounter++;
+
+                // Sutilly update stocks numbers upon logs
+                const firstStockItem = activeData.stock[1]; // Get critical item
+                if (firstStockItem && Math.random() > 0.6) {
+                    if (repMsg.startsWith('✅') && firstStockItem.qty < firstStockItem.max / 2) {
+                        // Reposicionamento
+                        firstStockItem.qty += Math.floor(Math.random() * 10) + 15;
+                        crmContainer.insertAdjacentHTML('beforeend', `<div class="text-brand-emerald">[${timeStr}] 📦 Reposição Autônoma: Compra efetuada. Nova Qtd: ${firstStockItem.qty}</div>`);
+                    } else if (firstStockItem.qty > 5) {
+                        // Consumo
+                        firstStockItem.qty -= Math.floor(Math.random() * 2) + 1;
                     }
-                    stockInfluenzaEl.innerText = `${currentInfluenzaStock} doses`;
-                    barInfluenza.style.width = `${(currentInfluenzaStock/50) * 100}%`;
+                    switchMode(currentActiveMode);
                 }
             }
 
-            // --- Simulação Financeira: Lançamentos e Conciliação ---
-            if (Math.random() > 0.5) {
-                reconciledCount++;
-                reconciledCountEl.textContent = reconciledCount;
-
-                // Alterar a porcentagem sutilmente
-                if (Math.random() > 0.6) {
-                    reconPercentageValue = Math.min(99, Math.max(85, reconPercentageValue + (Math.random() > 0.5 ? 1 : -1)));
-                    reconciliationPercentage.textContent = `${reconPercentageValue}%`;
-                    reconciliationBar.style.width = `${reconPercentageValue}%`;
-                }
-
-                const finLog = financialSampleLogs[finLogIndex % financialSampleLogs.length];
-                const finEl = document.createElement('div');
-                finEl.className = 'text-slate-350';
-                finEl.innerHTML = `[${timeStr}] ${finLog}`;
-                financialLogsContainer.appendChild(finEl);
-                financialLogsContainer.scrollTop = financialLogsContainer.scrollHeight;
-                finLogIndex++;
-            }
-
-            // --- Simulação Qualidade: Flutuação de temperatura e conformidade ---
-            if (Math.random() > 0.5) {
-                // Flutuar temperatura sutilmente entre 3.8 e 4.5
-                const currentTemp = (3.8 + Math.random() * 0.7).toFixed(1);
-                tempIndicator.textContent = `${currentTemp} °C (Ideal)`;
-
-                // Flutuar compliance score de 97% a 99%
-                const scoreValue = Math.min(99, Math.max(97, 97 + Math.floor(Math.random() * 3)));
-                complianceScoreEl.textContent = `${scoreValue}%`;
-                // Adjust stroke dashoffset: (251.2 * (100 - scoreValue)) / 100
-                const dashoffset = (251.2 * (100 - scoreValue)) / 100;
-                complianceCircle.setAttribute('stroke-dashoffset', dashoffset);
-
-                const qualLog = qualitySampleLogs[qualLogIndex % qualitySampleLogs.length];
-                const qualEl = document.createElement('div');
-                qualEl.className = 'text-slate-350';
-                qualEl.innerHTML = `[${timeStr}] ${qualLog}`;
-                qualityLogsContainer.appendChild(qualEl);
-                qualityLogsContainer.scrollTop = qualityLogsContainer.scrollHeight;
-                qualLogIndex++;
-            }
-
-        }, 3500);
+        }, 3800);
 
         // 4. Form Capture & Button Loading state
         function handleFormSubmit(event) {
@@ -1065,7 +1055,7 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                <span>Enviando dados...</span>
+                <span>Processando...</span>
             `;
 
             // Simulate API request (1.8 seconds wait)
