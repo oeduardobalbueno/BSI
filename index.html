@@ -727,558 +727,676 @@
     </footer>
 
     <!-- INTERACTIVE DASHBOARD SIMULATION SCRIPTS -->
-    <script>
-        // Initialize Lucide Icons
+    <script type="module">
+// Import Firebase SDK modules via CDN
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Configuração padrão com placeholders (Substitua por suas chaves reais)
+const firebaseConfig = {
+    apiKey: "AIzaSyDummyKeyForBSIProjectMigration2026",
+    authDomain: "bsi-project.firebaseapp.com",
+    projectId: "bsi-project",
+    storageBucket: "bsi-project.appspot.com",
+    messagingSenderId: "123456789012",
+    appId: "1:123456789012:web:abcdef123456"
+};
+
+// Inicializar Firebase
+let app, db;
+let isFirebaseConnected = false;
+
+try {
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    isFirebaseConnected = true;
+    console.log("🔥 Firebase inicializado com sucesso.");
+} catch (error) {
+    console.warn("⚠️ Falha ao inicializar o Firebase. Operando no modo offline/fallback.", error);
+}
+
+// Initialize Lucide Icons
+lucide.createIcons();
+
+// 1. Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+mobileMenuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    const iconName = isHidden ? 'menu' : 'x';
+    mobileMenuBtn.innerHTML = `<i data-lucide="${iconName}" class="w-6 h-6"></i>`;
+    lucide.createIcons();
+});
+
+mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.innerHTML = `<i data-lucide="menu" class="w-6 h-6"></i>`;
         lucide.createIcons();
+    });
+});
 
-        // 1. Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+// 2. Dynamic Brazil Timezone Log Timestamp formatting
+function getBrazilTime() {
+    const now = new Date();
+    return now.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
 
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.toggle('hidden');
-            const iconName = isHidden ? 'menu' : 'x';
-            mobileMenuBtn.innerHTML = `<i data-lucide="${iconName}" class="w-6 h-6"></i>`;
-            lucide.createIcons();
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuBtn.innerHTML = `<i data-lucide="menu" class="w-6 h-6"></i>`;
-                lucide.createIcons();
-            });
-        });
-
-        // 2. Dynamic Brazil Timezone Log Timestamp formatting
-        function getBrazilTime() {
-            const now = new Date();
-            // Formatar no fuso horário do Brasil (UTC-3)
-            return now.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        }
-
-        // 3. Industry Mode Data Definition
-        const industryModes = {
-            saude: {
-                title: "🩺 Saúde",
-                desc: "Controle de vacinas, prontuário médico inteligente e assistente de diagnóstico.",
-                icon: "activity",
-                themeColor: "brand-cyan",
-                themeHex: "#06b6d4",
-                operationHtml: `
-                    <div class="space-y-4">
-                        <div class="text-[10px] font-bold text-slate-500 dark:text-gray-500 uppercase tracking-wider font-mono">Medicamentos & Estoque Crítico</div>
-                        <div class="space-y-3">
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-700 dark:text-gray-300 font-medium">Vacina BCG (Tuberculose)</span>
-                                    <span class="text-slate-500 dark:text-gray-400 font-bold font-mono">150 doses</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
-                                    <div class="bg-brand-cyan h-full rounded-full transition-all duration-700" style="width: 75%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-700 dark:text-gray-300 font-medium flex items-center gap-1.5">
-                                        Vacina Influenza (Gripe)
-                                        <span class="text-[8px] text-red-500 dark:text-red-400 bg-red-100 dark:bg-red-950/40 px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">CRÍTICO</span>
-                                    </span>
-                                    <span class="text-red-500 dark:text-red-400 font-bold font-mono" id="stock-influenza-qty">14 doses</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
-                                    <div class="bg-red-500 h-full rounded-full transition-all duration-700" id="stock-influenza-bar" style="width: 14%"></div>
-                                </div>
-                            </div>
+// 3. Industry Mode Local Data Definition (Fallback local)
+const industryModes = {
+    saude: {
+        title: "🩺 Saúde",
+        desc: "Controle de vacinas, prontuário médico inteligente e assistente de diagnóstico.",
+        icon: "activity",
+        themeColor: "brand-cyan",
+        themeHex: "#06b6d4",
+        operationHtml: `
+            <div class="space-y-4">
+                <div class="text-[10px] font-bold text-slate-500 dark:text-gray-550 uppercase tracking-wider font-mono">Medicamentos & Estoque Crítico</div>
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-750 dark:text-gray-300 font-medium">Vacina BCG (Tuberculose)</span>
+                            <span class="text-slate-500 dark:text-gray-400 font-bold font-mono">150 doses</span>
                         </div>
-                        <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
-                            <div class="flex items-start space-x-2.5 p-2 bg-red-100/50 dark:bg-red-950/10 border border-red-200/50 dark:border-red-900/30 rounded-lg">
-                                <i data-lucide="alert-triangle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
-                                <div class="text-[9px] text-slate-600 dark:text-gray-400 leading-normal">
-                                    <strong class="text-slate-900 dark:text-white block">Alerta de Validade (IA)</strong>
-                                    Lote #IF-4091 vence em 10 dias (12 doses restantes). Imunidade recomendada.
-                                </div>
-                            </div>
+                        <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
+                            <div class="bg-brand-cyan h-full rounded-full transition-all duration-700" style="width: 75%"></div>
                         </div>
                     </div>
-                `,
-                crm: [
-                    { type: "bot", msg: "Olá Mariana, confirmamos sua vacina de Hepatite B amanhã às 14:00h?" },
-                    { type: "user", msg: "Sim, confirmado! Muito obrigada pelo aviso." },
-                    { type: "system", msg: "WhatsApp: Confirmação ativa consolidada no prontuário." }
-                ],
-                agenda: [
-                    { time: "09:00", title: "Dr. Marcos (Pediatria)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "10:30", title: "Dra. Amanda (Imunologia)", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" },
-                    { time: "14:00", title: "Mariana Silva (Imunização)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" }
-                ],
-                replacements: [
-                    "🤖 IA: Olá José, notamos que o reforço da Antitetânica está disponível. Deseja agendar para quinta-feira?",
-                    "👤 José R.: Sim, de preferência na parte da manhã.",
-                    "✅ IA: Confirmado para quinta às 09:30h. Notificação de agendamento enviada!"
-                ]
-            },
-            juridico: {
-                title: "⚖️ Jurídico",
-                desc: "Análise de peças jurídicas, leitura automática de diários oficiais e controle de prazos.",
-                icon: "scale",
-                themeColor: "brand-accent",
-                themeHex: "#3b82f6",
-                operationHtml: `
-                    <div class="space-y-4">
-                        <div class="text-[10px] font-bold text-slate-500 dark:text-gray-500 uppercase tracking-wider font-mono">Prazos Processuais & Acompanhamento</div>
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
-                                <div class="truncate">
-                                    <div class="text-xs text-slate-900 dark:text-white font-medium">Recurso de Apelação (Proc. #1082-SP)</div>
-                                    <div class="text-[9px] text-slate-500">Súmula 343 - Discussão Tributária</div>
-                                </div>
-                                <span class="text-[9px] font-bold text-red-500 dark:text-red-400 font-mono px-2 py-0.5 bg-red-100 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded animate-pulse" id="prazo-tributario-qty">48 horas</span>
-                            </div>
-                            <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
-                                <div class="truncate">
-                                    <div class="text-xs text-slate-900 dark:text-white font-medium">Petição Inicial (Ação de Cobrança)</div>
-                                    <div class="text-[9px] text-slate-500">Documentação contratual auditada</div>
-                                </div>
-                                <span class="text-[9px] font-bold text-brand-emerald font-mono px-2 py-0.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded">Esboçada</span>
-                            </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-755 dark:text-gray-300 font-medium flex items-center gap-1.5">
+                                Vacina Influenza (Gripe)
+                                <span class="text-[8px] text-red-500 dark:text-red-400 bg-red-100 dark:bg-red-950/40 px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">CRÍTICO</span>
+                            </span>
+                            <span class="text-red-500 dark:text-red-400 font-bold font-mono" id="stock-influenza-qty">14 doses</span>
                         </div>
-                        <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
-                            <div class="flex items-start space-x-2.5 p-2 bg-brand-accent/10 border border-brand-accent/20 rounded-lg">
-                                <i data-lucide="info" class="w-4 h-4 text-brand-accent flex-shrink-0 mt-0.5"></i>
-                                <div class="text-[9px] text-slate-600 dark:text-gray-400 leading-normal">
-                                    <strong class="text-slate-900 dark:text-white block">Estratégia Sugerida pela IA</strong>
-                                    Aplicar precedente vinculante da 1ª Seção do STJ no recurso especial.
-                                </div>
-                            </div>
+                        <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
+                            <div class="bg-red-500 h-full rounded-full transition-all duration-700" id="stock-influenza-bar" style="width: 14%"></div>
                         </div>
                     </div>
-                `,
-                crm: [
-                    { type: "bot", msg: "Doutor, o prazo para Recurso no Proc. #1082-SP encerra em 48h. Deseja minutar?" },
-                    { type: "user", msg: "Sim, use a tese de súmula 343 como base." },
-                    { type: "system", msg: "Sistema: Minuta do recurso gerada com IA e anexada ao drive." }
-                ],
-                agenda: [
-                    { time: "10:00", title: "Audiência Conciliação (Vara Cível)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "11:30", title: "Reunião de Escopo: Holding Familiar", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "16:00", title: "Entrega de Memoriais (Proc. #409)", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
-                ],
-                replacements: [
-                    "🤖 IA: Prezado Dr. André, o diário da justiça publicou nova intimação sobre o processo #4912.",
-                    "👤 Dr. André: Analise a decisão e gere os pontos chaves.",
-                    "✅ IA: Análise concluída: Prazo de 15 dias iniciado. Tipo: Apelação cível."
-                ]
-            },
-            varejo: {
-                title: "📦 Varejo/Estoque",
-                desc: "Controle de estoque, histórico de consumo de insumos e reposição automatizada.",
-                icon: "package",
-                themeColor: "brand-emerald",
-                themeHex: "#10b981",
-                operationHtml: `
-                    <div class="space-y-4">
-                        <div class="text-[10px] font-bold text-slate-500 dark:text-gray-500 uppercase tracking-wider font-mono">Controle de Insumos & Reposição</div>
-                        <div class="space-y-3">
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-700 dark:text-gray-300 font-medium">Bobinas Térmicas PDV (Caixas)</span>
-                                    <span class="text-slate-500 dark:text-gray-400 font-bold font-mono">42 un</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
-                                    <div class="bg-brand-emerald h-full rounded-full transition-all duration-700" style="width: 84%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="text-slate-700 dark:text-gray-300 font-medium flex items-center gap-1.5">
-                                        Embalagens Kraft de Envio
-                                        <span class="text-[8px] text-red-500 dark:text-red-400 bg-red-100 dark:bg-red-950/40 px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">BAIXO</span>
-                                    </span>
-                                    <span class="text-red-500 dark:text-red-400 font-bold font-mono" id="stock-kraft-qty">50 un</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
-                                    <div class="bg-red-500 h-full rounded-full transition-all duration-700" id="stock-kraft-bar" style="width: 10%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
-                            <div class="flex items-start space-x-2.5 p-2 bg-brand-emerald/10 border border-brand-emerald/20 rounded-lg">
-                                <i data-lucide="shopping-cart" class="w-4 h-4 text-brand-emerald flex-shrink-0 mt-0.5"></i>
-                                <div class="text-[9px] text-slate-600 dark:text-gray-400 leading-normal">
-                                    <strong class="text-slate-900 dark:text-white block">Ordem de Compra Sugerida (IA)</strong>
-                                    Disparar pedido de +500 embalagens kraft ao fornecedor cadastrado.
-                                </div>
-                            </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
+                    <div class="flex items-start space-x-2.5 p-2 bg-red-100/50 dark:bg-red-950/10 border border-red-200/50 dark:border-red-900/30 rounded-lg">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                        <div class="text-[9px] text-slate-655 dark:text-gray-400 leading-normal">
+                            <strong class="text-slate-900 dark:text-white block">Alerta de Validade (IA)</strong>
+                            Lote #IF-4091 vence em 10 dias (12 doses restantes). Imunidade recomendada.
                         </div>
                     </div>
-                `,
-                crm: [
-                    { type: "bot", msg: "Olá Ricardo, identificamos que o estoque de bobinas está abaixo de 20%. Deseja cotar?" },
-                    { type: "user", msg: "Sim, aprove o menor orçamento de fornecedores padrão." },
-                    { type: "system", msg: "Ordem de compra #890 enviada para Distribuidora Sul." }
-                ],
-                agenda: [
-                    { time: "08:30", title: "Recebimento de Carga: Distribuidora", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "10:00", title: "Auditoria Mensal de Inventário", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "15:30", title: "Coleta Logística Reversa", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
-                ],
-                replacements: [
-                    "🤖 IA: Olá Cláudia, o estoque de sacolas kraft atingiu o ponto crítico. Deseja efetuar pedido autônomo?",
-                    "👤 Cláudia F.: Sim, pode autorizar o faturamento.",
-                    "✅ IA: Pedido faturado e agendado para entrega nesta sexta-feira."
-                ]
-            },
-            gestao: {
-                title: "🏢 Gestão",
-                desc: "Leitura de regimento interno e atas com IA, chamados de moradores e agenda de manutenção.",
-                icon: "building-2",
-                themeColor: "brand-cyan",
-                themeHex: "#06b6d4",
-                operationHtml: `
-                    <div class="space-y-4">
-                        <div class="text-[10px] font-bold text-slate-500 dark:text-gray-500 uppercase tracking-wider font-mono">Chamados de Ocorrências & Manutenção</div>
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
-                                <div class="truncate">
-                                    <div class="text-xs text-slate-900 dark:text-white font-medium">Infiltração na Garagem (Apto 42)</div>
-                                    <div class="text-[9px] text-slate-555">Encaminhado para Encanador cadastrado</div>
-                                </div>
-                                <span class="text-[9px] font-bold text-red-500 dark:text-red-400 font-mono px-2 py-0.5 bg-red-100 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded animate-pulse" id="chamado-manutencao-qty">Em Aberto</span>
-                            </div>
-                            <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
-                                <div class="truncate">
-                                    <div class="text-xs text-slate-900 dark:text-white font-medium">Manutenção Preventiva de Elevador</div>
-                                    <div class="text-[9px] text-slate-555">Empresa terceirizada: Atlas Schindler</div>
-                                </div>
-                                <span class="text-[9px] font-bold text-brand-emerald font-mono px-2 py-0.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded">Concluída</span>
-                            </div>
+                </div>
+            </div>
+        `,
+        crm: [
+            { type: "bot", msg: "Olá Mariana, confirmamos sua vacina de Hepatite B amanhã às 14:00h?" },
+            { type: "user", msg: "Sim, confirmado! Muito obrigada pelo aviso." },
+            { type: "system", msg: "WhatsApp: Confirmação ativa consolidada no prontuário." }
+        ],
+        agenda: [
+            { time: "09:00", title: "Dr. Marcos (Pediatria)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "10:30", title: "Dra. Amanda (Imunologia)", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" },
+            { time: "14:00", title: "Mariana Silva (Imunização)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" }
+        ],
+        replacements: [
+            "🤖 IA: Olá José, notamos que o reforço da Antitetânica está disponível. Deseja agendar para quinta-feira?",
+            "👤 José R.: Sim, de preferência na parte da manhã.",
+            "✅ IA: Confirmado para quinta às 09:30h. Notificação de agendamento enviada!"
+        ]
+    },
+    juridico: {
+        title: "⚖️ Jurídico",
+        desc: "Análise de peças jurídicas, leitura automática de diários oficiais e controle de prazos.",
+        icon: "scale",
+        themeColor: "brand-accent",
+        themeHex: "#3b82f6",
+        operationHtml: `
+            <div class="space-y-4">
+                <div class="text-[10px] font-bold text-slate-500 dark:text-gray-555 uppercase tracking-wider font-mono">Prazos Processuais & Acompanhamento</div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
+                        <div class="truncate">
+                            <div class="text-xs text-slate-900 dark:text-white font-medium">Recurso de Apelação (Proc. #1082-SP)</div>
+                            <div class="text-[9px] text-slate-500">Súmula 343 - Discussão Tributária</div>
                         </div>
-                        <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
-                            <div class="flex items-start space-x-2.5 p-2 bg-brand-cyan/10 border border-brand-cyan/20 rounded-lg">
-                                <i data-lucide="help-circle" class="w-4 h-4 text-brand-cyan flex-shrink-0 mt-0.5"></i>
-                                <div class="text-[9px] text-slate-600 dark:text-gray-400 leading-normal">
-                                    <strong class="text-slate-900 dark:text-white block">Regimento Interno Integrado</strong>
-                                    Multa por barulho após 22h configurada para envio de notificação imediata.
-                                </div>
-                            </div>
+                        <span class="text-[9px] font-bold text-red-500 dark:text-red-400 font-mono px-2 py-0.5 bg-red-100 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded animate-pulse" id="prazo-tributario-qty">48 horas</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
+                        <div class="truncate">
+                            <div class="text-xs text-slate-900 dark:text-white font-medium">Petição Inicial (Ação de Cobrança)</div>
+                            <div class="text-[9px] text-slate-500">Documentação contratual auditada</div>
+                        </div>
+                        <span class="text-[9px] font-bold text-brand-emerald font-mono px-2 py-0.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded">Esboçada</span>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
+                    <div class="flex items-start space-x-2.5 p-2 bg-brand-accent/10 border border-brand-accent/20 rounded-lg">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-accent flex-shrink-0 mt-0.5"></i>
+                        <div class="text-[9px] text-slate-655 dark:text-gray-400 leading-normal">
+                            <strong class="text-slate-900 dark:text-white block">Estratégia Sugerida pela IA</strong>
+                            Aplicar precedente vinculante da 1ª Seção do STJ no recurso especial.
                         </div>
                     </div>
-                `,
-                crm: [
-                    { type: "bot", msg: "Olá Marcelo (Apto 101), detectamos que seu pedido de reserva de churrasqueira está pendente de taxas." },
-                    { type: "user", msg: "Ok, enviei o comprovante do pix pelo app." },
-                    { type: "system", msg: "Financeiro: Pix conciliado. Reserva homologada na agenda." }
-                ],
-                agenda: [
-                    { time: "09:30", title: "Manutenção Elevador Social", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "14:00", title: "Vistoria da Área Comum", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
-                    { time: "19:30", title: "Assembleia Geral Extraordinária", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
-                ],
-                replacements: [
-                    "🤖 IA: Olá Marcelo, de acordo com o Regimento (Art. 14), mudanças são permitidas apenas das 08h às 18h de segunda a sexta.",
-                    "👤 Marcelo A.: Entendi, vou adequar com a transportadora. Obrigado.",
-                    "✅ IA: Agendamento de mudança atualizado para quinta-feira."
-                ]
+                </div>
+            </div>
+        `,
+        crm: [
+            { type: "bot", msg: "Doutor, o prazo para Recurso no Proc. #1082-SP encerra em 48h. Deseja minutar?" },
+            { type: "user", msg: "Sim, use a tese de súmula 343 como base." },
+            { type: "system", msg: "Sistema: Minuta do recurso gerada com IA e anexada ao drive." }
+        ],
+        agenda: [
+            { time: "10:00", title: "Audiência Conciliação (Vara Cível)", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "11:30", title: "Reunião de Escopo: Holding Familiar", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "16:00", title: "Entrega de Memoriais (Proc. #409)", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
+        ],
+        replacements: [
+            "🤖 IA: Prezado Dr. André, o diário da justiça publicou nova intimação sobre o processo #4912.",
+            "👤 Dr. André: Analise a decisão e gere os pontos chaves.",
+            "✅ IA: Análise concluída: Prazo de 15 dias iniciado. Tipo: Apelação cível."
+        ]
+    },
+    varejo: {
+        title: "📦 Varejo/Estoque",
+        desc: "Controle de estoque, histórico de consumo de insumos e reposição automatizada.",
+        icon: "package",
+        themeColor: "brand-emerald",
+        themeHex: "#10b981",
+        operationHtml: `
+            <div class="space-y-4">
+                <div class="text-[10px] font-bold text-slate-500 dark:text-gray-555 uppercase tracking-wider font-mono">Controle de Insumos & Reposição</div>
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-750 dark:text-gray-300 font-medium">Bobinas Térmicas PDV (Caixas)</span>
+                            <span class="text-slate-500 dark:text-gray-400 font-bold font-mono">42 un</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
+                            <div class="bg-brand-emerald h-full rounded-full transition-all duration-700" style="width: 84%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-755 dark:text-gray-300 font-medium flex items-center gap-1.5">
+                                Embalagens Kraft de Envio
+                                <span class="text-[8px] text-red-500 dark:text-red-400 bg-red-100 dark:bg-red-950/40 px-1.5 py-0.5 rounded font-mono font-bold animate-pulse">BAIXO</span>
+                            </span>
+                            <span class="text-red-500 dark:text-red-400 font-bold font-mono" id="stock-kraft-qty">50 un</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-gray-950 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-gray-850">
+                            <div class="bg-red-500 h-full rounded-full transition-all duration-700" id="stock-kraft-bar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
+                    <div class="flex items-start space-x-2.5 p-2 bg-brand-emerald/10 border border-brand-emerald/20 rounded-lg">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-brand-emerald flex-shrink-0 mt-0.5"></i>
+                        <div class="text-[9px] text-slate-655 dark:text-gray-400 leading-normal">
+                            <strong class="text-slate-900 dark:text-white block">Ordem de Compra Sugerida (IA)</strong>
+                            Disparar pedido de +500 embalagens kraft ao fornecedor cadastrado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `,
+        crm: [
+            { type: "bot", msg: "Olá Ricardo, identificamos que o estoque de bobinas está abaixo de 20%. Deseja cotar?" },
+            { type: "user", msg: "Sim, aprove o menor orçamento de fornecedores padrão." },
+            { type: "system", msg: "Ordem de compra #890 enviada para Distribuidora Sul." }
+        ],
+        agenda: [
+            { time: "08:30", title: "Recebimento de Carga: Distribuidora", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "10:00", title: "Auditoria Mensal de Inventário", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "15:30", title: "Coleta Logística Reversa", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
+        ],
+        replacements: [
+            "🤖 IA: Olá Cláudia, o estoque de sacolas kraft atingiu o ponto crítico. Deseja efetuar pedido autônomo?",
+            "👤 Cláudia F.: Sim, pode autorizar o faturamento.",
+            "✅ IA: Pedido faturado e agendado para entrega nesta sexta-feira."
+        ]
+    },
+    gestao: {
+        title: "🏢 Gestão",
+        desc: "Leitura de regimento interno e atas com IA, chamados de moradores e agenda de manutenção.",
+        icon: "building-2",
+        themeColor: "brand-cyan",
+        themeHex: "#06b6d4",
+        operationHtml: `
+            <div class="space-y-4">
+                <div class="text-[10px] font-bold text-slate-500 dark:text-gray-555 uppercase tracking-wider font-mono">Chamados de Ocorrências & Manutenção</div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
+                        <div class="truncate">
+                            <div class="text-xs text-slate-900 dark:text-white font-medium">Infiltração na Garagem (Apto 42)</div>
+                            <div class="text-[9px] text-slate-550">Encaminhado para Encanador cadastrado</div>
+                        </div>
+                        <span class="text-[9px] font-bold text-red-500 dark:text-red-400 font-mono px-2 py-0.5 bg-red-100 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded animate-pulse" id="chamado-manutencao-qty">Em Aberto</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg">
+                        <div class="truncate">
+                            <div class="text-xs text-slate-900 dark:text-white font-medium">Manutenção Preventiva de Elevador</div>
+                            <div class="text-[9px] text-slate-550">Empresa terceirizada: Atlas Schindler</div>
+                        </div>
+                        <span class="text-[9px] font-bold text-brand-emerald font-mono px-2 py-0.5 bg-brand-emerald/10 border border-brand-emerald/20 rounded">Concluída</span>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-gray-900">
+                    <div class="flex items-start space-x-2.5 p-2 bg-brand-cyan/10 border border-brand-cyan/20 rounded-lg">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-brand-cyan flex-shrink-0 mt-0.5"></i>
+                        <div class="text-[9px] text-slate-655 dark:text-gray-400 leading-normal">
+                            <strong class="text-slate-900 dark:text-white block">Regimento Interno Integrado</strong>
+                            Multa por barulho após 22h configurada para envio de notificação imediata.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `,
+        crm: [
+            { type: "bot", msg: "Olá Marcelo (Apto 101), detectamos que seu pedido de reserva de churrasqueira está pendente de taxas." },
+            { type: "user", msg: "Ok, enviei o comprovante do pix pelo app." },
+            { type: "system", msg: "Financeiro: Pix conciliado. Reserva homologada na agenda." }
+        ],
+        agenda: [
+            { time: "09:30", title: "Manutenção Elevador Social", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "14:00", title: "Vistoria da Área Comum", status: "Confirmado", color: "text-brand-emerald bg-brand-emerald/10 border-brand-emerald/20" },
+            { time: "19:30", title: "Assembleia Geral Extraordinária", status: "Pendente", color: "text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-400/10 border-yellow-200 dark:border-yellow-400/20" }
+        ],
+        replacements: [
+            "🤖 IA: Olá Marcelo, de acordo com o Regimento (Art. 14), mudanças são permitidas apenas das 08h às 18h de segunda a sexta.",
+            "👤 Marcelo A.: Entendi, vou adequar com a transportadora. Obrigado.",
+            "✅ IA: Agendamento de mudança atualizado para quinta-feira."
+        ]
+    }
+};
+
+const ragData = {
+    saude: {
+        file: "protocolos_clinicos_pediatria.pdf",
+        info: "Treinando RAG com 180 páginas",
+        logs: [
+            "Protocolo Clínico Pediátrico absorvido com sucesso.",
+            "Doses recomendadas de imunoglobulina mapeadas.",
+            "Regra de triagem rápida indexada no agente de IA."
+        ]
+    },
+    juridico: {
+        file: "jurisprudencia_stj_sumulas.csv",
+        info: "Treinando RAG com 12.400 registros",
+        logs: [
+            "Dicionário jurídico STJ/STF indexado.",
+            "Cruzamento de leis do Código Civil concluído.",
+            "Agente de IA treinado para redação de recursos."
+        ]
+    },
+    varejo: {
+        file: "inventario_insumos_historico.json",
+        info: "Treinando RAG com 8.500 registros",
+        logs: [
+            "Padrão de demanda sazonal mapeado.",
+            "Lead time de fornecedores configurado no sistema.",
+            "Agente preditivo pronto para ordens de compra."
+        ]
+    },
+    gestao: {
+        file: "regimento_interno_condominio.pdf",
+        info: "Treinando RAG com 310 páginas",
+        logs: [
+            "Cláusulas de multas e convenção indexadas.",
+            "Regras de agendamento de áreas comuns lidas.",
+            "Fluxo de respostas automáticas de portaria ativado."
+        ]
+    }
+};
+
+let currentActiveMode = 'saude';
+let globalActionsCount = 853;
+let crmLogsCounter = 0;
+let ragLogsCounter = 0;
+
+// Button/Tab Rendering Setup
+function renderBottomTabs() {
+    const keys = Object.keys(industryModes);
+    keys.forEach(key => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const data = industryModes[key];
+        btn.innerHTML = `<i data-lucide="${data.icon}" class="w-4 h-4 mr-1"></i> ${data.title}`;
+    });
+    lucide.createIcons();
+}
+
+// Active State Classes Toggle
+async function switchMode(modeKey) {
+    currentActiveMode = modeKey;
+    const keys = Object.keys(industryModes);
+    
+    let activeData = industryModes[modeKey];
+    let activeRag = ragData[modeKey];
+
+    // Simular consulta ao Firestore
+    console.log(`[Firestore Simulation] Consultando: db.collection("config_negocios").doc("${modeKey}")`);
+    console.log(`[Firestore Simulation] Consultando: db.collection("cerebro_conhecimento").doc("${modeKey}")`);
+    
+    if (isFirebaseConnected && firebaseConfig.apiKey !== "AIzaSyDummyKeyForBSIProjectMigration2026") {
+        try {
+            // Consulta Real ao Firestore
+            const docRef = doc(db, "config_negocios", modeKey);
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                activeData = { ...activeData, ...docSnap.data() };
+                console.log(`[Firestore] Dados carregados para ${modeKey}:`, activeData);
             }
-        };
-
-        const ragData = {
-            saude: {
-                file: "protocolos_clinicos_pediatria.pdf",
-                info: "Treinando RAG com 180 páginas",
-                logs: [
-                    "Protocolo Clínico Pediátrico absorvido com sucesso.",
-                    "Doses recomendadas de imunoglobulina mapeadas.",
-                    "Regra de triagem rápida indexada no agente de IA."
-                ]
-            },
-            juridico: {
-                file: "jurisprudencia_stj_sumulas.csv",
-                info: "Treinando RAG com 12.400 registros",
-                logs: [
-                    "Dicionário jurídico STJ/STF indexado.",
-                    "Cruzamento de leis do Código Civil concluído.",
-                    "Agente de IA treinado para redação de recursos."
-                ]
-            },
-            varejo: {
-                file: "inventario_insumos_historico.json",
-                info: "Treinando RAG com 8.500 registros",
-                logs: [
-                    "Padrão de demanda sazonal mapeado.",
-                    "Lead time de fornecedores configurado no sistema.",
-                    "Agente preditivo pronto para ordens de compra."
-                ]
-            },
-            gestao: {
-                file: "regimento_interno_condominio.pdf",
-                info: "Treinando RAG com 310 páginas",
-                logs: [
-                    "Cláusulas de multas e convenção indexadas.",
-                    "Regras de agendamento de áreas comuns lidas.",
-                    "Fluxo de respostas automáticas de portaria ativado."
-                ]
-            }
-        };
-
-        let currentActiveMode = 'saude';
-        let globalActionsCount = 853;
-        let crmLogsCounter = 0;
-        let ragLogsCounter = 0;
-
-        // Button/Tab Rendering Setup
-        function renderBottomTabs() {
-            const keys = Object.keys(industryModes);
-            keys.forEach(key => {
-                const btn = document.getElementById(`tab-btn-${key}`);
-                const data = industryModes[key];
-                btn.innerHTML = `<i data-lucide="${data.icon}" class="w-4 h-4 mr-1"></i> ${data.title}`;
-            });
-            lucide.createIcons();
-        }
-
-        // Active State Classes Toggle
-        function switchMode(modeKey) {
-            currentActiveMode = modeKey;
-            const keys = Object.keys(industryModes);
-            const activeData = industryModes[modeKey];
-            const activeRag = ragData[modeKey];
-
-            // 1. Update Title and Desc
-            document.getElementById('workspace-title').textContent = activeData.title;
-            document.getElementById('workspace-desc').textContent = activeData.desc;
-
-            // 2. Update RAG Simulator Module in Cérebro IA section
-            document.getElementById('rag-filename').textContent = activeRag.file;
-            document.getElementById('rag-filesize').textContent = activeRag.info;
             
-            // Randomize progress bar slightly upon load to simulate training feedback
-            const randomProgress = Math.floor(Math.random() * 20) + 70; // 70-90%
-            document.getElementById('rag-progress-text').textContent = `${randomProgress}%`;
-            document.getElementById('rag-progress-bar').style.width = `${randomProgress}%`;
+            const ragRef = doc(db, "cerebro_conhecimento", modeKey);
+            const ragSnap = await getDoc(ragRef);
+            if (ragSnap.exists()) {
+                activeRag = { ...activeRag, ...ragSnap.data() };
+            }
+        } catch (err) {
+            console.warn(`[Firestore Error] Erro ao ler documentos de ${modeKey}. Usando fallback local.`, err);
+        }
+    }
 
-            // Render static logs of RAG training
-            const ragLogsContainer = document.getElementById('rag-success-logs');
-            ragLogsContainer.innerHTML = '';
-            activeRag.logs.forEach(log => {
-                const timeStr = getBrazilTime();
-                ragLogsContainer.insertAdjacentHTML('beforeend', `<div class="flex items-center gap-1.5 text-gray-500"><span class="w-1 h-1 rounded-full bg-brand-emerald"></span>[UTC-3 ${timeStr}] [IA] ${log}</div>`);
-            });
+    // 1. Update Title and Desc
+    document.getElementById('workspace-title').textContent = activeData.title;
+    document.getElementById('workspace-desc').textContent = activeData.desc;
 
-            // 3. Render Operation HTML (Estoque / Prazos / Ocorrências)
-            document.getElementById('operation-content').innerHTML = activeData.operationHtml;
+    // 2. Update RAG Simulator Module in Cérebro IA section
+    document.getElementById('rag-filename').textContent = activeRag.file || activeRag.fileName;
+    document.getElementById('rag-filesize').textContent = activeRag.info || activeRag.fileSizeInfo;
+    
+    // Randomize progress bar slightly upon load to simulate training feedback
+    const randomProgress = Math.floor(Math.random() * 20) + 70; // 70-90%
+    document.getElementById('rag-progress-text').textContent = `${randomProgress}%`;
+    document.getElementById('rag-progress-bar').style.width = `${randomProgress}%`;
 
-            // 4. Render CRM Logs
-            const crmContainer = document.getElementById('crm-terminal');
-            crmContainer.innerHTML = '';
-            activeData.crm.forEach(log => {
-                const timeStr = getBrazilTime();
-                let colorClass = 'text-gray-550';
-                if (log.type === 'user') colorClass = `text-${activeData.themeColor}`;
-                if (log.type === 'system') colorClass = 'text-brand-emerald';
+    // Render static logs of RAG training
+    const ragLogsContainer = document.getElementById('rag-success-logs');
+    ragLogsContainer.innerHTML = '';
+    const logsToRender = activeRag.logs || [];
+    logsToRender.forEach(log => {
+        const timeStr = getBrazilTime();
+        ragLogsContainer.insertAdjacentHTML('beforeend', `<div class="flex items-center gap-1.5 text-gray-550"><span class="w-1 h-1 rounded-full bg-brand-emerald"></span>[UTC-3 ${timeStr}] [IA] ${log}</div>`);
+    });
 
-                const logHtml = `<div class="${colorClass}">[UTC-3 ${timeStr}] ${log.type === 'bot' ? '🤖 IA' : (log.type === 'user' ? '👤 Cliente' : '✅ Sistema')}: ${log.msg}</div>`;
-                crmContainer.insertAdjacentHTML('beforeend', logHtml);
-            });
+    // 3. Render Operation HTML (Estoque / Prazos / Ocorrências)
+    document.getElementById('operation-content').innerHTML = activeData.operationHtml;
+
+    // 4. Render CRM Logs
+    const crmContainer = document.getElementById('crm-terminal');
+    crmContainer.innerHTML = '';
+    const crmLogs = activeData.crm || [];
+    crmLogs.forEach(log => {
+        const timeStr = getBrazilTime();
+        let colorClass = 'text-gray-550';
+        if (log.type === 'user') colorClass = `text-${activeData.themeColor}`;
+        if (log.type === 'system') colorClass = 'text-brand-emerald';
+
+        const logHtml = `<div class="${colorClass}">[UTC-3 ${timeStr}] ${log.type === 'bot' ? '🤖 IA' : (log.type === 'user' ? '👤 Cliente' : '✅ Sistema')}: ${log.msg}</div>`;
+        crmContainer.insertAdjacentHTML('beforeend', logHtml);
+    });
+    crmContainer.scrollTop = crmContainer.scrollHeight;
+
+    // 5. Render Agenda Items
+    const agendaContainer = document.getElementById('agenda-list');
+    agendaContainer.innerHTML = '';
+    const agendaItems = activeData.agenda || [];
+    agendaItems.forEach(item => {
+        const agendaHtml = `
+            <div class="flex items-center justify-between p-2.5 bg-white dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg hover:border-slate-350 dark:hover:border-gray-800 transition-colors">
+                <div class="flex items-center space-x-3 truncate">
+                    <span class="text-xs font-mono font-bold text-slate-400 dark:text-gray-550">${item.time}</span>
+                    <span class="text-xs text-slate-800 dark:text-gray-200 font-medium truncate font-sans">${item.title}</span>
+                </div>
+                <span class="px-2 py-0.5 text-[9px] font-bold tracking-wider rounded border ${item.color}">${item.status}</span>
+            </div>
+        `;
+        agendaContainer.insertAdjacentHTML('beforeend', agendaHtml);
+    });
+
+    // 6. Style Sidebar & Bottom buttons
+    const activeSidebarClass = ['bg-gradient-to-r', 'from-brand-accent/20', 'to-brand-cyan/20', 'text-brand-cyan', 'border-l-4', 'border-brand-cyan'];
+    const inactiveSidebarClass = ['text-slate-650', 'dark:text-gray-400', 'hover:text-slate-900', 'dark:hover:text-white', 'hover:bg-slate-100', 'dark:hover:bg-gray-900/40'];
+
+    keys.forEach(key => {
+        const sBtn = document.getElementById(`side-btn-${key}`);
+        const bBtn = document.getElementById(`tab-btn-${key}`);
+
+        if (key === modeKey) {
+            sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-bold transition-all " + activeSidebarClass.join(' ');
+            bBtn.className = `px-4 py-2 rounded-xl text-xs font-bold transition-all border border-${activeData.themeColor}/40 bg-${activeData.themeColor}/10 text-slate-900 dark:text-white`;
+        } else {
+            sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all " + inactiveSidebarClass.join(' ');
+            bBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold transition-all border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 text-slate-650 dark:text-gray-405 hover:text-slate-900 dark:hover:text-white hover:border-slate-350 dark:hover:border-gray-700`;
+        }
+    });
+
+    lucide.createIcons();
+}
+
+// Expor funções para o escopo global a fim de manter compatibilidade com inline handlers (onclick/onsubmit)
+window.switchMode = switchMode;
+window.handleFormSubmit = handleFormSubmit;
+
+// Initialize default view
+renderBottomTabs();
+switchMode('saude');
+
+// 4. Dynamic Live Logs Interval loop
+setInterval(async () => {
+    const timeStr = getBrazilTime();
+
+    // Increase global autonomous actions count
+    globalActionsCount += Math.floor(Math.random() * 2) + 1;
+    document.getElementById('global-actions-counter').textContent = globalActionsCount.toLocaleString('pt-BR');
+    document.getElementById('hero-actions-counter').textContent = (85214 + globalActionsCount).toLocaleString('pt-BR');
+
+    // Get current active mode data
+    const activeData = industryModes[currentActiveMode];
+
+    // Animate Cérebro IA Progress bar in loop
+    const progressTextEl = document.getElementById('rag-progress-text');
+    const progressBarEl = document.getElementById('rag-progress-bar');
+    if (progressTextEl && progressBarEl) {
+        let progressVal = parseInt(progressTextEl.textContent) || 0;
+        
+        if (progressVal >= 100) {
+            progressVal = 0;
+        } else {
+            progressVal += Math.floor(Math.random() * 8) + 3;
+            if (progressVal > 100) progressVal = 100;
+        }
+        progressTextEl.textContent = `${progressVal}%`;
+        progressBarEl.style.width = `${progressVal}%`;
+        
+        if (progressVal === 100) {
+            progressTextEl.innerHTML = `<span class="text-brand-emerald font-bold">Base Sincronizada!</span>`;
+        }
+    }
+
+    // Append live simulated RAG log to terminal
+    const ragLogsContainer = document.getElementById('rag-success-logs');
+    if (ragLogsContainer && Math.random() > 0.5) {
+        const ragMsgList = [
+            "Indexando novo arquivo carregado pelo usuário.",
+            "Sincronização com repositório de conhecimento efetuada.",
+            "Agente de inteligência artificial recalibrado.",
+            "Indexação RAG concluída. Acurácia em 99.8%."
+        ];
+        const selectedMsg = ragMsgList[ragLogsCounter % ragMsgList.length];
+        ragLogsContainer.insertAdjacentHTML('beforeend', `<div class="flex items-center gap-1.5 text-gray-550"><span class="w-1 h-1 rounded-full bg-brand-emerald"></span>[UTC-3 ${timeStr}] [IA] ${selectedMsg}</div>`);
+        ragLogsContainer.scrollTop = ragLogsContainer.scrollHeight;
+        ragLogsCounter++;
+    }
+
+    // Append live simulated WhatsApp Outreach logs in terminal
+    const crmContainer = document.getElementById('crm-terminal');
+    
+    if (crmContainer && Math.random() > 0.4) {
+        const replacements = activeData.replacements || [];
+        if (replacements.length > 0) {
+            const repMsg = replacements[crmLogsCounter % replacements.length];
+            
+            let colorClass = 'text-gray-550';
+            if (repMsg.includes('👤')) colorClass = `text-${activeData.themeColor}`;
+            if (repMsg.includes('✅')) colorClass = 'text-brand-emerald';
+
+            const newLogHtml = `<div class="${colorClass}">[UTC-3 ${timeStr}] ${repMsg}</div>`;
+            crmContainer.appendChild(document.createRange().createContextualFragment(newLogHtml));
             crmContainer.scrollTop = crmContainer.scrollHeight;
 
-            // 5. Render Agenda Items
-            const agendaContainer = document.getElementById('agenda-list');
-            agendaContainer.innerHTML = '';
-            activeData.agenda.forEach(item => {
-                const agendaHtml = `
-                    <div class="flex items-center justify-between p-2.5 bg-white dark:bg-gray-950/60 border border-slate-200 dark:border-gray-900 rounded-lg hover:border-slate-350 dark:hover:border-gray-800 transition-colors">
-                        <div class="flex items-center space-x-3 truncate">
-                            <span class="text-xs font-mono font-bold text-slate-400 dark:text-gray-500">${item.time}</span>
-                            <span class="text-xs text-slate-800 dark:text-gray-200 font-medium truncate font-sans">${item.title}</span>
-                        </div>
-                        <span class="px-2 py-0.5 text-[9px] font-bold tracking-wider rounded border ${item.color}">${item.status}</span>
-                    </div>
-                `;
-                agendaContainer.insertAdjacentHTML('beforeend', agendaHtml);
-            });
+            crmLogsCounter++;
 
-            // 6. Style Sidebar & Bottom buttons
-            const activeSidebarClass = ['bg-gradient-to-r', 'from-brand-accent/20', 'to-brand-cyan/20', 'text-brand-cyan', 'border-l-4', 'border-brand-cyan'];
-            const inactiveSidebarClass = ['text-slate-650', 'dark:text-gray-400', 'hover:text-slate-900', 'dark:hover:text-white', 'hover:bg-slate-100', 'dark:hover:bg-gray-900/40'];
-
-            keys.forEach(key => {
-                const sBtn = document.getElementById(`side-btn-${key}`);
-                const bBtn = document.getElementById(`tab-btn-${key}`);
-
-                if (key === modeKey) {
-                    sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-bold transition-all " + activeSidebarClass.join(' ');
-                    bBtn.className = `px-4 py-2 rounded-xl text-xs font-bold transition-all border border-${activeData.themeColor}/40 bg-${activeData.themeColor}/10 text-slate-900 dark:text-white`;
-                } else {
-                    sBtn.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all " + inactiveSidebarClass.join(' ');
-                    bBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold transition-all border border-slate-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 text-slate-650 dark:text-gray-405 hover:text-slate-900 dark:hover:text-white hover:border-slate-350 dark:hover:border-gray-700`;
-                }
-            });
-
-            lucide.createIcons();
-        }
-
-        // Initialize default view
-        renderBottomTabs();
-        switchMode('saude');
-
-        // 4. Dynamic Live Logs Interval loop
-        setInterval(() => {
-            const timeStr = getBrazilTime();
-
-            // Increase global autonomous actions count
-            globalActionsCount += Math.floor(Math.random() * 2) + 1;
-            document.getElementById('global-actions-counter').textContent = globalActionsCount.toLocaleString('pt-BR');
-            document.getElementById('hero-actions-counter').textContent = (85214 + globalActionsCount).toLocaleString('pt-BR');
-
-            // Get current active mode data
-            const activeData = industryModes[currentActiveMode];
-
-            // Animate Cérebro IA Progress bar in loop
-            const progressTextEl = document.getElementById('rag-progress-text');
-            const progressBarEl = document.getElementById('rag-progress-bar');
-            let progressVal = parseInt(progressTextEl.textContent);
-            
-            if (progressVal >= 100) {
-                progressVal = 0;
-            } else {
-                progressVal += Math.floor(Math.random() * 8) + 3;
-                if (progressVal > 100) progressVal = 100;
-            }
-            progressTextEl.textContent = `${progressVal}%`;
-            progressBarEl.style.width = `${progressVal}%`;
-            
-            if (progressVal === 100) {
-                progressTextEl.innerHTML = `<span class="text-brand-emerald font-bold">Base Sincronizada!</span>`;
-            }
-
-            // Append live simulated RAG log to terminal
-            const ragLogsContainer = document.getElementById('rag-success-logs');
-            if (Math.random() > 0.5) {
-                const ragMsgList = [
-                    "Indexando novo arquivo carregado pelo usuário.",
-                    "Sincronização com repositório de conhecimento efetuada.",
-                    "Agente de inteligência artificial recalibrado.",
-                    "Indexação RAG concluída. Acurácia em 99.8%."
-                ];
-                const selectedMsg = ragMsgList[ragLogsCounter % ragMsgList.length];
-                ragLogsContainer.insertAdjacentHTML('beforeend', `<div class="flex items-center gap-1.5 text-gray-500"><span class="w-1 h-1 rounded-full bg-brand-emerald"></span>[UTC-3 ${timeStr}] [IA] ${selectedMsg}</div>`);
-                ragLogsContainer.scrollTop = ragLogsContainer.scrollHeight;
-                ragLogsCounter++;
-            }
-
-            // Append live simulated WhatsApp Outreach logs in terminal
-            const crmContainer = document.getElementById('crm-terminal');
-            
-            if (Math.random() > 0.4) {
-                const repMsg = activeData.replacements[crmLogsCounter % activeData.replacements.length];
-                
-                let colorClass = 'text-gray-550';
-                if (repMsg.includes('👤')) colorClass = `text-${activeData.themeColor}`;
-                if (repMsg.includes('✅')) colorClass = 'text-brand-emerald';
-
-                const newLogHtml = `<div class="${colorClass}">[UTC-3 ${timeStr}] ${repMsg}</div>`;
-                crmContainer.appendChild(document.createRange().createContextualFragment(newLogHtml));
-                crmContainer.scrollTop = crmContainer.scrollHeight;
-
-                crmLogsCounter++;
-
-                // Sutilly update specific numbers on operations to make dashboard dynamic
-                if (currentActiveMode === 'saude') {
-                    const qtyEl = document.getElementById('stock-influenza-qty');
-                    const barEl = document.getElementById('stock-influenza-bar');
-                    if (qtyEl) {
-                        let curVal = parseInt(qtyEl.textContent);
-                        if (repMsg.includes('✅') && curVal < 20) {
-                            curVal += 40;
-                        } else if (curVal > 5) {
-                            curVal -= 1;
-                        }
-                        qtyEl.textContent = `${curVal} doses`;
-                        barEl.style.width = `${curVal}%`;
-                    }
-                } else if (currentActiveMode === 'varejo') {
-                    const qtyEl = document.getElementById('stock-kraft-qty');
-                    const barEl = document.getElementById('stock-kraft-bar');
-                    if (qtyEl) {
-                        let curVal = parseInt(qtyEl.textContent);
-                        if (repMsg.includes('✅') && curVal < 30) {
-                            curVal += 300;
-                        } else if (curVal > 10) {
-                            curVal -= 5;
-                        }
-                        qtyEl.textContent = `${curVal} un`;
-                        barEl.style.width = `${Math.min(100, (curVal/500)*100)}%`;
-                    }
+            // Simular gravação do log de atendimento no Firestore
+            console.log(`[Firestore Simulation] Salvando: db.collection("logs_atendimento").add({ nicho: "${currentActiveMode}", type: "...", msg: "${repMsg}" })`);
+            if (isFirebaseConnected && firebaseConfig.apiKey !== "AIzaSyDummyKeyForBSIProjectMigration2026") {
+                try {
+                    await addDoc(collection(db, "logs_atendimento"), {
+                        nicho: currentActiveMode,
+                        timestamp: serverTimestamp(),
+                        msg: repMsg,
+                        raw: true
+                    });
+                } catch (err) {
+                    // Silently fail offline
                 }
             }
 
-        }, 3800);
-
-        // 5. WhatsApp Brazilian Mask implementation
-        const phoneInput = document.getElementById('phone');
-        phoneInput.addEventListener('input', (e) => {
-            // Remove any non-digit character
-            let inputVal = e.target.value.replace(/\D/g, '');
-            // Limit to 11 digits (DDD + 9 digits cell number)
-            if (inputVal.length > 11) {
-                inputVal = inputVal.substring(0, 11);
+            // Sutilly update specific numbers on operations to make dashboard dynamic
+            if (currentActiveMode === 'saude') {
+                const qtyEl = document.getElementById('stock-influenza-qty');
+                const barEl = document.getElementById('stock-influenza-bar');
+                if (qtyEl && barEl) {
+                    let curVal = parseInt(qtyEl.textContent) || 0;
+                    if (repMsg.includes('✅') && curVal < 20) {
+                        curVal += 40;
+                    } else if (curVal > 5) {
+                        curVal -= 1;
+                    }
+                    qtyEl.textContent = `${curVal} doses`;
+                    barEl.style.width = `${curVal}%`;
+                }
+            } else if (currentActiveMode === 'varejo') {
+                const qtyEl = document.getElementById('stock-kraft-qty');
+                const barEl = document.getElementById('stock-kraft-bar');
+                if (qtyEl && barEl) {
+                    let curVal = parseInt(qtyEl.textContent) || 0;
+                    if (repMsg.includes('✅') && curVal < 30) {
+                        curVal += 300;
+                    } else if (curVal > 10) {
+                        curVal -= 5;
+                    }
+                    qtyEl.textContent = `${curVal} un`;
+                    barEl.style.width = `${Math.min(100, (curVal/500)*100)}%`;
+                }
             }
-            
-            // Format phone mask dynamically
-            let formattedVal = '';
-            if (inputVal.length > 0) {
-                formattedVal += '(' + inputVal.substring(0, 2);
-            }
-            if (inputVal.length > 2) {
-                formattedVal += ') ' + inputVal.substring(2, 7);
-            }
-            if (inputVal.length > 7) {
-                formattedVal += '-' + inputVal.substring(7, 11);
-            }
-            
-            e.target.value = formattedVal;
-        });
-
-        // Block non-numeric key inputs except essential navigation keys
-        phoneInput.addEventListener('keydown', (e) => {
-            const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
-            if (!allowedKeys.includes(e.key) && isNaN(Number(e.key))) {
-                e.preventDefault();
-            }
-        });
-
-        // 6. Form Capture & Button Loading state
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const form = document.getElementById('lead-form');
-            const submitBtn = document.getElementById('submit-btn');
-            
-            // Check if phone number is valid Brazilian format (needs exactly 11 digits: (XX) XXXXX-XXXX)
-            const rawPhone = phoneInput.value.replace(/\D/g, '');
-            if (rawPhone.length !== 11) {
-                alert("Por favor, insira um número de WhatsApp válido com 11 dígitos (incluindo o DDD).");
-                return;
-            }
-            
-            // Set loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `
-                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span>Processando...</span>
-            `;
-
-            // Simulate API request (1.8 seconds wait)
-            setTimeout(() => {
-                form.classList.add('hidden');
-                document.getElementById('form-success').classList.remove('hidden');
-            }, 1800);
         }
+    }
+
+}, 3800);
+
+// 5. WhatsApp Brazilian Mask implementation
+const phoneInput = document.getElementById('phone');
+if (phoneInput) {
+    phoneInput.addEventListener('input', (e) => {
+        let inputVal = e.target.value.replace(/\D/g, '');
+        if (inputVal.length > 11) {
+            inputVal = inputVal.substring(0, 11);
+        }
+        
+        let formattedVal = '';
+        if (inputVal.length > 0) {
+            formattedVal += '(' + inputVal.substring(0, 2);
+        }
+        if (inputVal.length > 2) {
+            formattedVal += ') ' + inputVal.substring(2, 7);
+        }
+        if (inputVal.length > 7) {
+            formattedVal += '-' + inputVal.substring(7, 11);
+        }
+        
+        e.target.value = formattedVal;
+    });
+
+    phoneInput.addEventListener('keydown', (e) => {
+        const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
+        if (!allowedKeys.includes(e.key) && isNaN(Number(e.key))) {
+            e.preventDefault();
+        }
+    });
+}
+
+// 6. Form Capture & Button Loading state
+async function handleFormSubmit(event) {
+    event.preventDefault();
+    const form = document.getElementById('lead-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const phoneInput = document.getElementById('phone');
+    
+    const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+    if (rawPhone.length !== 11) {
+        alert("Por favor, insira um número de WhatsApp válido com 11 dígitos (incluindo o DDD).");
+        return;
+    }
+    
+    // Set loading state
+    submitBtn.disabled = true;
+    const originalBtnHtml = submitBtn.innerHTML;
+    submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Processando...</span>
+    `;
+
+    const nameVal = document.getElementById('name').value;
+    const emailVal = document.getElementById('email').value;
+    const segmentVal = document.getElementById('segment').value;
+    const messageVal = document.getElementById('message').value;
+
+    // Gravar lead no Firestore
+    console.log(`[Firestore Simulation] Gravando lead em "leads_bsi":`, {
+        nome: nameVal,
+        email: emailVal,
+        whatsapp: phoneInput.value,
+        nichoInteresse: segmentVal,
+        mensagem: messageVal
+    });
+
+    let saveSuccess = true;
+
+    if (isFirebaseConnected && firebaseConfig.apiKey !== "AIzaSyDummyKeyForBSIProjectMigration2026") {
+        try {
+            await addDoc(collection(db, "leads_bsi"), {
+                nome: nameVal,
+                email: emailVal,
+                whatsapp: phoneInput.value,
+                nichoInteresse: segmentVal,
+                mensagem: messageVal,
+                criadoEm: serverTimestamp()
+            });
+            console.log("[Firestore] Lead salvo com sucesso.");
+        } catch (err) {
+            console.error("[Firestore Error] Falha ao salvar lead:", err);
+            saveSuccess = false;
+        }
+    }
+
+    // Simulate API request (1.8 seconds wait)
+    setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+        
+        if (saveSuccess) {
+            form.classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        } else {
+            alert("Erro ao enviar seus dados. Por favor, tente novamente mais tarde.");
+        }
+    }, 1800);
+}
+
     </script>
 </body>
 </html>
